@@ -74,6 +74,10 @@
   .topbar-title span{color:var(--blue);}
   .topbar-progress{display:flex;align-items:center;gap:8px;}
   .topbar-progress-text{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);font-weight:600;}
+  .sync-dot{width:7px;height:7px;border-radius:50%;background:#D6D6DA;display:inline-block;transition:background 0.2s;}
+  .sync-dot.ok{background:var(--green);}
+  .sync-dot.error{background:var(--race);}
+  .sync-dot.syncing{background:var(--brick);}
   .topbar-ring{width:26px;height:26px;flex-shrink:0;}
   .topbar-track{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:rgba(118,118,128,0.15);}
   .topbar-track-fill{height:100%;background:linear-gradient(90deg,var(--swim),var(--blue));transition:width 0.3s ease;}
@@ -131,14 +135,33 @@
   .today-card.is-race{background:linear-gradient(160deg,#FFF0EF,#FFFFFF);border-color:rgba(255,59,48,0.3);}
   .today-badge-row{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
   .today-badge{
-    width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;
+    width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;
   }
-  .today-badge svg{width:22px;height:22px;}
+  .today-badge svg{width:26px;height:26px;overflow:visible;}
   .today-badge.swim{background:var(--swim);} .today-badge.run{background:var(--run);}
   .today-badge.brick{background:var(--brick);color:#3A2E00;} .today-badge.rest{background:var(--rest);}
   .today-badge.race{background:var(--race);}
-  .today-title{font-family:var(--font-display);font-size:27px;font-weight:800;letter-spacing:-0.01em;}
-  .today-detail{font-size:15px;color:var(--text);line-height:1.55;margin-bottom:6px;}
+
+  /* playful icon animations */
+  .today-badge.swim svg path{stroke-dasharray:5 3;animation:wave-flow 1.6s linear infinite;}
+  @keyframes wave-flow{to{stroke-dashoffset:-16;}}
+  .today-badge.run svg path:nth-child(1){animation:run-bounce 0.7s ease-in-out infinite;transform-origin:center;}
+  .today-badge.run svg path:nth-child(2){animation:run-bounce 0.7s ease-in-out infinite 0.18s;transform-origin:center;}
+  @keyframes run-bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-2.5px);}}
+  .today-badge.rest svg{animation:rest-breathe 2.8s ease-in-out infinite;transform-origin:center;}
+  @keyframes rest-breathe{0%,100%{transform:scale(1);opacity:0.8;}50%{transform:scale(1.12);opacity:1;}}
+  .today-badge.brick svg{animation:brick-flash 2.2s ease-in-out infinite;transform-origin:center;}
+  @keyframes brick-flash{0%,38%,100%{transform:scale(1) rotate(0deg);}18%{transform:scale(1.18) rotate(-8deg);}}
+  .today-badge.race svg{animation:flag-wave 1.8s ease-in-out infinite;transform-origin:left center;}
+  @keyframes flag-wave{0%,100%{transform:skewY(0deg);}50%{transform:skewY(-6deg);}}
+
+  .today-greeting{font-family:var(--font-display);font-weight:800;font-size:22px;letter-spacing:-0.01em;margin-bottom:6px;line-height:1.2;}
+  .today-detail{font-size:14.5px;color:var(--text-dim);line-height:1.5;margin-bottom:4px;}
+  .quote-block{
+    background:linear-gradient(135deg,#EAF4FC,#F7FBFE);border-left:3px solid var(--blue);
+    border-radius:14px;padding:13px 16px;margin:14px 0 4px;
+    font-family:var(--font-hand);font-size:19px;line-height:1.3;color:var(--blue-deep);
+  }
 
   .week-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:30px;}
   .week-strip-day{
@@ -162,27 +185,28 @@
   .sticky::before{content:"";position:absolute;top:-7px;left:50%;width:36px;height:13px;background:rgba(255,204,0,0.55);border-radius:2px;transform:translateX(-50%) rotate(-2deg);}
   .sticky.big{font-size:19px;padding:10px 16px 9px;}
 
-  /* ---------- PHOTO / CAPTION / TOGGLE (reused on Today card) ---------- */
-  .photo-drop{
-    border:1.5px dashed var(--line-strong);border-radius:18px;height:190px;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
-    color:var(--text-dim);cursor:pointer;background:rgba(10,40,80,0.02);margin:16px 0;
-    overflow:hidden;position:relative;font-size:13px;font-weight:500;
+  /* ---------- PHOTO CHIP / CAPTION / TOGGLE (Today card) ---------- */
+  .photo-row{display:flex;align-items:center;gap:12px;margin:16px 0;}
+  .photo-chip{
+    width:56px;height:56px;border-radius:16px;border:1.5px dashed var(--line-strong);
+    background:rgba(10,40,80,0.03);display:flex;align-items:center;justify-content:center;
+    font-size:22px;cursor:pointer;flex-shrink:0;overflow:hidden;position:relative;padding:0;
   }
-  .photo-drop.filled{border:none;}
-  .photo-drop img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
-  .photo-actions{position:absolute;bottom:10px;right:10px;display:flex;gap:6px;z-index:2;}
-  .photo-mini-btn{
-    font-size:11.5px;font-weight:600;background:rgba(10,20,30,0.6);color:#fff;
-    border:none;padding:7px 12px;border-radius:999px;cursor:pointer;backdrop-filter:blur(6px);
+  .photo-chip.filled{border:none;}
+  .photo-chip img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+  .photo-remove{
+    position:absolute;top:-4px;right:-4px;width:18px;height:18px;background:rgba(10,20,30,0.75);
+    color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:12px;line-height:1;cursor:pointer;z-index:2;
   }
-  .caption-input{
-    width:100%;border:none;border-bottom:1.5px solid var(--line-strong);
-    font-family:var(--font-hand);font-size:19px;color:var(--text);padding:8px 2px 10px;
-    background:transparent;outline:none;margin-bottom:18px;
+  .caption-input-inline{
+    flex:1;min-width:0;border:none;border-bottom:1.5px solid var(--line-strong);
+    font-family:var(--font-hand);font-size:17px;color:var(--text);padding:6px 2px 8px;
+    background:transparent;outline:none;
   }
-  .caption-input::placeholder{color:#B8C4CC;}
-  .caption-input:focus{border-bottom-color:var(--blue);}
+  .caption-input-inline::placeholder{color:#B8C4CC;}
+  .caption-input-inline:focus{border-bottom-color:var(--blue);}
+
 
   .row-between{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
   .row-label{font-size:14.5px;font-weight:600;color:var(--text);}
@@ -306,7 +330,7 @@
 
   @media (max-width:420px){
     .cal-day{min-height:64px;}
-    .today-title{font-size:23px;}
+    .today-greeting{font-size:19px;}
   }
 </style>
 </head>
@@ -316,6 +340,7 @@
   <div class="topbar-inner">
     <span class="topbar-title">6-Week <span>Build</span></span>
     <div class="topbar-progress">
+      <span class="sync-dot" id="sync-status-dot" title="Sync status"></span>
       <span class="topbar-progress-text" id="topbar-progress-text">0 / 46</span>
     </div>
   </div>
@@ -344,17 +369,19 @@
     <div id="today-card" class="today-card">
       <div class="today-badge-row">
         <span id="today-badge" class="today-badge"></span>
-        <span id="today-title" class="today-title"></span>
       </div>
+      <div id="today-greeting" class="today-greeting"></div>
       <div id="today-detail" class="today-detail"></div>
+      <div id="today-quote" class="quote-block"></div>
       <div id="today-note-slot"></div>
 
-      <div id="today-photo-drop" class="photo-drop" onclick="handlePhotoZoneClick(event)">
-        <span>Add a photo from today</span>
-        <input type="file" id="today-photo-input" accept="image/*" style="display:none;" onchange="handlePhotoSelect(event)">
+      <div class="photo-row">
+        <button type="button" id="today-photo-chip" class="photo-chip" onclick="handlePhotoZoneClick(event)">
+          <span class="photo-chip-icon">📷</span>
+          <input type="file" id="today-photo-input" accept="image/*" style="display:none;" onchange="handlePhotoSelect(event)">
+        </button>
+        <input type="text" id="today-caption" class="caption-input-inline" placeholder="Add a note about today…" oninput="saveCaption()">
       </div>
-
-      <input type="text" id="today-caption" class="caption-input" placeholder="Add a note about today…" oninput="saveCaption()">
 
       <div class="row-between">
         <span class="row-label">Mark as done</span>
@@ -539,7 +566,7 @@
       </ul>
     </div>
     <footer class="credit">Swim strong, run stronger — see you at the lake, Aug 27.</footer>
-    <p class="storage-note">Progress + photos are saved in this browser only (localStorage) — not yet synced across devices.</p>
+    <p class="storage-note">Progress + photos sync across your devices via a small database connected to this site. The dot next to the progress counter up top shows sync status (green = synced, amber = syncing, red = offline/not connected).</p>
   </div>
 </div>
 
@@ -566,69 +593,115 @@
 
 <script>
 const SESSIONS = [
-  {date:"2026-07-13", type:"run", title:"Run", detail:"20–25 min continuous, easy / conversational pace"},
-  {date:"2026-07-14", type:"swim", title:"Swim", detail:"Your normal 1km session"},
-  {date:"2026-07-15", type:"rest", title:"Rest", detail:"Full rest, or gentle stretching only"},
-  {date:"2026-07-16", type:"run", title:"Run", detail:"3× (8 min run / 2 min walk)"},
-  {date:"2026-07-17", type:"swim", title:"Swim", detail:"Your normal 1km session"},
-  {date:"2026-07-18", type:"brick", title:"Brick", detail:"Swim 400–500m easy → run 10 min easy"},
-  {date:"2026-07-19", type:"swim", title:"Swim", detail:"Your normal 1km session, or rest if legs feel heavy"},
+  {date:"2026-07-13", type:"run", title:"Run", detail:"20–25 min continuous, easy / conversational pace", quote:"Every big finish starts with a small first step."},
+  {date:"2026-07-14", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"You already know how to do this one — enjoy it."},
+  {date:"2026-07-15", type:"rest", title:"Rest", detail:"Full rest, or gentle stretching only", quote:"Rest is where the work gets absorbed. Let it."},
+  {date:"2026-07-16", type:"run", title:"Run", detail:"3× (8 min run / 2 min walk)", quote:"Walk breaks aren't failure, they're strategy. Trust the plan."},
+  {date:"2026-07-17", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Smooth strokes today. Let the water do some of the work."},
+  {date:"2026-07-18", type:"brick", title:"Brick", detail:"Swim 400–500m easy → run 10 min easy", quote:"First brick session — just get a feel for it."},
+  {date:"2026-07-19", type:"swim", title:"Swim", detail:"Your normal 1km session, or rest if legs feel heavy", quote:"Six days in. That's six days more than zero."},
 
-  {date:"2026-07-20", type:"run", title:"Run", detail:"25–28 min continuous, easy"},
-  {date:"2026-07-21", type:"swim", title:"Swim", detail:"Your normal 1km session"},
-  {date:"2026-07-22", type:"rest", title:"Rest", detail:"Full rest, or gentle stretching only"},
-  {date:"2026-07-23", type:"run", title:"Run", detail:"4× (6 min run / 1 min walk)"},
-  {date:"2026-07-24", type:"swim", title:"Swim", detail:"Your normal 1km session"},
-  {date:"2026-07-25", type:"brick", title:"Brick", detail:"Swim 500–600m → run 15 min easy"},
-  {date:"2026-07-26", type:"swim", title:"Swim", detail:"Your normal 1km session"},
+  {date:"2026-07-20", type:"run", title:"Run", detail:"25–28 min continuous, easy", quote:"A little longer than last week. That's the plan working."},
+  {date:"2026-07-21", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Same water, stronger you."},
+  {date:"2026-07-22", type:"rest", title:"Rest", detail:"Full rest, or gentle stretching only", quote:"Nothing to prove today. Just recover well."},
+  {date:"2026-07-23", type:"run", title:"Run", detail:"4× (6 min run / 1 min walk)", quote:"Notice how the run intervals feel a bit easier already."},
+  {date:"2026-07-24", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Steady session. Let your mind wander a little."},
+  {date:"2026-07-25", type:"brick", title:"Brick", detail:"Swim 500–600m → run 15 min easy", quote:"Legs feel weird after the swim? Completely normal — keep going."},
+  {date:"2026-07-26", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Two weeks down. The base is being built."},
 
-  {date:"2026-07-27", type:"run", title:"Run", detail:"30 min continuous, easy — first 5km-ish run"},
-  {date:"2026-07-28", type:"swim", title:"Swim", detail:"Your normal 1km session"},
-  {date:"2026-07-29", type:"rest", title:"Rest", detail:"Full rest, or gentle stretching only"},
-  {date:"2026-07-30", type:"run", title:"Run", detail:"5× 4 min moderate / 2 min easy"},
-  {date:"2026-07-31", type:"swim", title:"Swim", detail:"Your normal 1km session"},
-  {date:"2026-08-01", type:"brick", title:"Brick", detail:"Swim 700–800m → run 20 min", note:"first real 5k — nice."},
-  {date:"2026-08-02", type:"swim", title:"Swim", detail:"Your normal 1km session"},
+  {date:"2026-07-27", type:"run", title:"Run", detail:"30 min continuous, easy — first 5km-ish run", quote:"You run further today than all month. Ease into it."},
+  {date:"2026-07-28", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Loosen up. Let yesterday's run settle."},
+  {date:"2026-07-29", type:"rest", title:"Rest", detail:"Full rest, or gentle stretching only", quote:"Recovery is training too. Take it seriously."},
+  {date:"2026-07-30", type:"run", title:"Run", detail:"5× 4 min moderate / 2 min easy", quote:"Push a little today — you've earned the right to."},
+  {date:"2026-07-31", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Just flow. No pressure today."},
+  {date:"2026-08-01", type:"brick", title:"Brick", detail:"Swim 700–800m → run 20 min", note:"first real 5k — nice.", quote:"First real 5k-length effort off the swim. This is the good stuff."},
+  {date:"2026-08-02", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Three weeks in. You're not the same runner you were."},
 
-  {date:"2026-08-03", type:"run", title:"Run", detail:"32–35 min continuous, vary terrain if possible"},
-  {date:"2026-08-04", type:"swim", title:"Swim", detail:"Your normal 1km session"},
-  {date:"2026-08-05", type:"rest", title:"Rest", detail:"Full rest, or gentle stretching only"},
-  {date:"2026-08-06", type:"run", title:"Run", detail:"6× 3 min hard / 90 sec easy"},
-  {date:"2026-08-07", type:"swim", title:"Swim", detail:"Your normal 1km session"},
-  {date:"2026-08-08", type:"brick", title:"Brick — full rehearsal", detail:"Swim 1km → run 25 min (full 5km)", note:"dress rehearsal — trust it."},
-  {date:"2026-08-09", type:"swim", title:"Swim", detail:"Your normal 1km session"},
+  {date:"2026-08-03", type:"run", title:"Run", detail:"32–35 min continuous, vary terrain if possible", quote:"Longest run yet. Break it into small pieces in your head."},
+  {date:"2026-08-04", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Easy does it. Save the effort for tomorrow's rest."},
+  {date:"2026-08-05", type:"rest", title:"Rest", detail:"Full rest, or gentle stretching only", quote:"Full rest, no guilt. This is part of getting faster."},
+  {date:"2026-08-06", type:"run", title:"Run", detail:"6× 3 min hard / 90 sec easy", quote:"Short and sharp today. Let it hurt a little, then it's done."},
+  {date:"2026-08-07", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Calm session. Big rehearsal is coming up."},
+  {date:"2026-08-08", type:"brick", title:"Brick — full rehearsal", detail:"Swim 1km → run 25 min (full 5km)", note:"dress rehearsal — trust it.", quote:"The full rehearsal. This is the one that counts most."},
+  {date:"2026-08-09", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"You just did a full rehearsal. Let that sink in a bit."},
 
-  {date:"2026-08-10", type:"run", title:"Run", detail:"35–40 min continuous, comfortably hard"},
-  {date:"2026-08-11", type:"swim", title:"Swim", detail:"Your normal 1km session"},
-  {date:"2026-08-12", type:"rest", title:"Rest", detail:"Full rest, or gentle stretching only"},
-  {date:"2026-08-13", type:"run", title:"Run", detail:"4× 6 min @ race effort / 2 min easy"},
-  {date:"2026-08-14", type:"swim", title:"Swim", detail:"Your normal 1km session"},
-  {date:"2026-08-15", type:"brick", title:"Brick — 2nd rehearsal", detail:"Swim 1km → run 30 min @ race effort", note:"biggest week. then rest."},
-  {date:"2026-08-16", type:"swim", title:"Swim", detail:"Your normal 1km session"},
+  {date:"2026-08-10", type:"run", title:"Run", detail:"35–40 min continuous, comfortably hard", quote:"Peak week starts now. Bring your best effort, not your best mood."},
+  {date:"2026-08-11", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Keep it light. The big work is on land this week."},
+  {date:"2026-08-12", type:"rest", title:"Rest", detail:"Full rest, or gentle stretching only", quote:"Big week ahead. Rest like it matters — because it does."},
+  {date:"2026-08-13", type:"run", title:"Run", detail:"4× 6 min @ race effort / 2 min easy", quote:"Race-effort intervals. This is what race pace actually feels like."},
+  {date:"2026-08-14", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Easy swim. Save your legs for tomorrow."},
+  {date:"2026-08-15", type:"brick", title:"Brick — 2nd rehearsal", detail:"Swim 1km → run 30 min @ race effort", note:"biggest week. then rest.", quote:"After this, it's all downhill to the start line."},
+  {date:"2026-08-16", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"The hardest week is basically behind you. Feel that?"},
 
-  {date:"2026-08-17", type:"run", title:"Run", detail:"25 min easy + a few relaxed strides"},
-  {date:"2026-08-18", type:"swim", title:"Swim", detail:"Your normal 1km session"},
-  {date:"2026-08-19", type:"rest", title:"Rest", detail:"Full rest, or gentle stretching only"},
-  {date:"2026-08-20", type:"run", title:"Run", detail:"4× 2 min @ race pace / 2 min easy"},
-  {date:"2026-08-21", type:"swim", title:"Swim", detail:"Your normal 1km session"},
-  {date:"2026-08-22", type:"brick", title:"Brick", detail:"Swim 700m → run 15–20 min easy-moderate"},
-  {date:"2026-08-23", type:"swim", title:"Swim", detail:"Your normal 1km session"},
+  {date:"2026-08-17", type:"run", title:"Run", detail:"25 min easy + a few relaxed strides", quote:"Taper begins. Less is the point now, not more."},
+  {date:"2026-08-18", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Loose and easy. You're not chasing fitness anymore, just keeping it."},
+  {date:"2026-08-19", type:"rest", title:"Rest", detail:"Full rest, or gentle stretching only", quote:"Resist the urge to do more. Trust the weeks behind you."},
+  {date:"2026-08-20", type:"run", title:"Run", detail:"4× 2 min @ race pace / 2 min easy", quote:"Just enough to remind your legs what race pace feels like."},
+  {date:"2026-08-21", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Nice and easy. Almost there."},
+  {date:"2026-08-22", type:"brick", title:"Brick", detail:"Swim 700m → run 15–20 min easy-moderate", quote:"Last brick before the real one. Keep it relaxed."},
+  {date:"2026-08-23", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"One more swim, then it's race week. You're ready."},
 
-  {date:"2026-08-24", type:"run", title:"Run — easy", detail:"15–20 min, very relaxed + light mobility"},
-  {date:"2026-08-25", type:"swim", title:"Swim — easy", detail:"400–500m, stay loose"},
-  {date:"2026-08-26", type:"rest", title:"Rest", detail:"Full rest — hydrate, lay out gear, early night"},
-  {date:"2026-08-27", type:"race", title:"RACE DAY", detail:"1km swim → 5km run", note:"you've done the work. go enjoy it."}
+  {date:"2026-08-24", type:"run", title:"Run — easy", detail:"15–20 min, very relaxed + light mobility", quote:"Legs light, mind calm. Just moving today, nothing more."},
+  {date:"2026-08-25", type:"swim", title:"Swim — easy", detail:"400–500m, stay loose", quote:"Last swim before race day. Enjoy it — you've earned an easy one."},
+  {date:"2026-08-26", type:"rest", title:"Rest", detail:"Full rest — hydrate, lay out gear, early night", quote:"Tomorrow's the day. Today, you do absolutely nothing, and that's correct."},
+  {date:"2026-08-27", type:"race", title:"RACE DAY", detail:"1km swim → 5km run", note:"you've done the work. go enjoy it.", quote:"Six weeks of quiet mornings led here. Go enjoy every minute of it."}
 ];
 
 const LOG_KEY = "aquatlon_log_v2";
 let logMap = {};
 try{ logMap = JSON.parse(localStorage.getItem(LOG_KEY) || "{}"); }catch(e){ logMap = {}; }
 
-function saveLog(){
+function saveLog(date){
   try{ localStorage.setItem(LOG_KEY, JSON.stringify(logMap)); }catch(e){}
   updateProgress();
+  if(date){ syncToServer(date); }
 }
 function entry(date){ if(!logMap[date]) logMap[date] = {}; return logMap[date]; }
+
+const USER_NAME = "Jovan";
+function greetingLine(type){
+  switch(type){
+    case 'run': return USER_NAME + ", today is a running day.";
+    case 'swim': return USER_NAME + ", today is a swim day.";
+    case 'rest': return USER_NAME + ", today is a rest day.";
+    case 'brick': return USER_NAME + ", today is brick day \u2014 swim straight into a run.";
+    case 'race': return USER_NAME + ", this is it \u2014 race day!";
+    default: return USER_NAME + ", here's today's session.";
+  }
+}
+
+const SYNC_STATUS_ID = 'sync-status-dot';
+function setSyncStatus(state){
+  // state: 'ok' | 'error' | 'syncing'
+  let dot = document.getElementById(SYNC_STATUS_ID);
+  if(!dot) return;
+  dot.className = 'sync-dot ' + state;
+}
+function syncToServer(date){
+  setSyncStatus('syncing');
+  fetch('/api/sync', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({date: date, entry: logMap[date] || {}})
+  }).then(r => { if(!r.ok) throw new Error('bad status'); setSyncStatus('ok'); })
+    .catch(() => { setSyncStatus('error'); });
+}
+async function loadFromServer(){
+  setSyncStatus('syncing');
+  try{
+    const resp = await fetch('/api/sync');
+    if(!resp.ok) throw new Error('bad status');
+    const serverData = await resp.json();
+    Object.keys(serverData).forEach(d => { logMap[d] = serverData[d]; });
+    try{ localStorage.setItem(LOG_KEY, JSON.stringify(logMap)); }catch(e){}
+    renderToday();
+    updateProgress();
+    if(document.getElementById('tab-calendar').classList.contains('active')) renderCalendar();
+    setSyncStatus('ok');
+  }catch(e){
+    setSyncStatus('error');
+  }
+}
 
 function updateProgress(){
   const total = SESSIONS.length;
@@ -709,8 +782,9 @@ function renderToday(){
   card.classList.toggle('is-race', s.type==='race');
   document.getElementById('today-badge').className = 'today-badge ' + s.type;
   document.getElementById('today-badge').innerHTML = iconSvg(s.type);
-  document.getElementById('today-title').textContent = s.title;
-  document.getElementById('today-detail').textContent = s.detail;
+  document.getElementById('today-greeting').textContent = greetingLine(s.type);
+  document.getElementById('today-detail').textContent = s.detail + '.';
+  document.getElementById('today-quote').textContent = '\u201C' + s.quote + '\u201D';
 
   const noteSlot = document.getElementById('today-note-slot');
   noteSlot.innerHTML = s.note ? '<span class="sticky">'+s.note+'</span>' : '';
@@ -746,25 +820,21 @@ function renderWeekStrip(){
 
 /* ===== PHOTO / CAPTION / DONE (Today card) ===== */
 function renderPhotoZone(){
-  const zone = document.getElementById('today-photo-drop');
+  const chip = document.getElementById('today-photo-chip');
   const log = logMap[selectedDate] || {};
   if(log.photo){
-    zone.className = 'photo-drop filled';
-    zone.innerHTML = '<img src="'+log.photo+'" alt="Day photo">' +
-      '<div class="photo-actions">' +
-        '<button type="button" class="photo-mini-btn" onclick="event.stopPropagation();document.getElementById(\'today-photo-input\').click()">Change</button>' +
-        '<button type="button" class="photo-mini-btn" onclick="event.stopPropagation();removePhoto()">Remove</button>' +
-      '</div>' +
+    chip.className = 'photo-chip filled';
+    chip.innerHTML = '<img src="'+log.photo+'" alt="Day photo">' +
+      '<span class="photo-remove" onclick="event.stopPropagation();removePhoto()">×</span>' +
       '<input type="file" id="today-photo-input" accept="image/*" style="display:none;" onchange="handlePhotoSelect(event)">';
   } else {
-    zone.className = 'photo-drop';
-    zone.innerHTML = '<span>Add a photo from today</span>' +
+    chip.className = 'photo-chip';
+    chip.innerHTML = '<span class="photo-chip-icon">📷</span>' +
       '<input type="file" id="today-photo-input" accept="image/*" style="display:none;" onchange="handlePhotoSelect(event)">';
   }
 }
 function handlePhotoZoneClick(e){
-  const log = logMap[selectedDate] || {};
-  if(!log.photo){ document.getElementById('today-photo-input').click(); }
+  document.getElementById('today-photo-input').click();
 }
 function handlePhotoSelect(e){
   const file = e.target.files[0];
@@ -780,7 +850,7 @@ function handlePhotoSelect(e){
       canvas.width = w; canvas.height = h;
       canvas.getContext('2d').drawImage(img,0,0,w,h);
       entry(selectedDate).photo = canvas.toDataURL('image/jpeg', 0.72);
-      saveLog(); renderPhotoZone(); renderWeekStrip();
+      saveLog(selectedDate); renderPhotoZone(); renderWeekStrip();
     };
     img.src = ev.target.result;
   };
@@ -788,13 +858,20 @@ function handlePhotoSelect(e){
 }
 function removePhoto(){
   if(logMap[selectedDate]){ delete logMap[selectedDate].photo; }
-  saveLog(); renderPhotoZone(); renderWeekStrip();
+  saveLog(selectedDate); renderPhotoZone(); renderWeekStrip();
 }
-function saveCaption(){ entry(selectedDate).caption = document.getElementById('today-caption').value; saveLog(); }
+let captionSyncTimer = null;
+function saveCaption(){
+  entry(selectedDate).caption = document.getElementById('today-caption').value;
+  try{ localStorage.setItem(LOG_KEY, JSON.stringify(logMap)); }catch(e){}
+  const dateAtEdit = selectedDate;
+  clearTimeout(captionSyncTimer);
+  captionSyncTimer = setTimeout(() => { syncToServer(dateAtEdit); }, 800);
+}
 function toggleDone(){
   const e = entry(selectedDate);
   e.done = !e.done;
-  saveLog();
+  saveLog(selectedDate);
   document.getElementById('today-done-toggle').classList.toggle('on', !!e.done);
   renderWeekStrip();
 }
@@ -869,6 +946,7 @@ function addSingleToCalendar(){
 
 renderToday();
 updateProgress();
+loadFromServer();
 </script>
 </body>
 </html>
