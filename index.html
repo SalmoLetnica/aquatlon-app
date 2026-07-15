@@ -186,27 +186,51 @@
   .sticky.big{font-size:19px;padding:10px 16px 9px;}
 
   /* ---------- PHOTO CHIP / CAPTION / TOGGLE (Today card) ---------- */
-  .photo-row{display:flex;align-items:center;gap:12px;margin:16px 0;}
-  .photo-chip{
-    width:56px;height:56px;border-radius:16px;border:1.5px dashed var(--line-strong);
-    background:rgba(10,40,80,0.03);display:flex;align-items:center;justify-content:center;
-    font-size:22px;cursor:pointer;flex-shrink:0;overflow:hidden;position:relative;padding:0;
+  .photo-area{margin:14px 0;}
+  .photo-add-btn{
+    display:flex;align-items:center;gap:8px;justify-content:center;width:100%;
+    padding:13px;border-radius:14px;border:1.5px dashed var(--line-strong);
+    background:rgba(10,40,80,0.03);color:var(--text-dim);font-size:14px;font-weight:500;
+    cursor:pointer;font-family:var(--font-body);
   }
-  .photo-chip.filled{border:none;}
-  .photo-chip img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
-  .photo-remove{
-    position:absolute;top:-4px;right:-4px;width:18px;height:18px;background:rgba(10,20,30,0.75);
-    color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;
-    font-size:12px;line-height:1;cursor:pointer;z-index:2;
+  .photo-add-btn:hover{background:rgba(10,40,80,0.05);}
+  .photo-post{border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm);line-height:0;}
+  .photo-post img{width:100%;height:auto;max-height:360px;object-fit:cover;display:block;}
+  .caption-input-block{
+    width:100%;border:none;border-bottom:1.5px solid var(--line-strong);
+    font-family:var(--font-hand);font-size:18px;color:var(--text);padding:10px 2px;
+    background:transparent;outline:none;margin:14px 0;
   }
-  .caption-input-inline{
-    flex:1;min-width:0;border:none;border-bottom:1.5px solid var(--line-strong);
-    font-family:var(--font-hand);font-size:17px;color:var(--text);padding:6px 2px 8px;
-    background:transparent;outline:none;
+  .caption-input-block::placeholder{color:#B8C4CC;}
+  .caption-input-block:focus{border-bottom-color:var(--blue);}
+  .song-card{
+    display:flex;align-items:center;gap:12px;
+    background:linear-gradient(135deg,rgba(29,185,84,0.08),rgba(29,185,84,0.03));
+    border:1px solid rgba(29,185,84,0.22);border-radius:14px;padding:11px 13px;margin:14px 0;
   }
-  .caption-input-inline::placeholder{color:#B8C4CC;}
-  .caption-input-inline:focus{border-bottom-color:var(--blue);}
-
+  .song-icon{
+    width:36px;height:36px;border-radius:10px;background:#1DB954;color:#fff;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .song-info{flex:1;min-width:0;}
+  .song-title{font-family:var(--font-display);font-size:13.5px;font-weight:700;color:var(--text);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .song-artist{font-size:11.5px;color:var(--text-dim);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .song-link{
+    flex-shrink:0;background:#1DB954;color:#fff;font-size:11px;font-weight:700;
+    padding:8px 13px;border-radius:999px;text-decoration:none;white-space:nowrap;
+  }
+  .stats-log{margin:14px 0;}
+  .stats-group{margin-bottom:10px;}
+  .stats-group:last-child{margin-bottom:0;}
+  .stats-group-label{font-family:var(--font-mono);font-size:10px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;display:block;}
+  .stats-inputs{display:flex;gap:8px;}
+  .stats-input{
+    flex:1;min-width:0;background:rgba(10,40,80,0.03);border:1px solid var(--line-strong);
+    border-radius:10px;padding:9px 11px;font-family:var(--font-mono);font-size:13px;color:var(--text);
+    outline:none;
+  }
+  .stats-input:focus{border-color:var(--blue);background:#fff;}
+  .stats-input::placeholder{color:#B7C4CC;}
 
   .row-between{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
   .row-label{font-size:14.5px;font-weight:600;color:var(--text);}
@@ -281,6 +305,24 @@
   .stat .l{font-size:10.5px;color:var(--text-dim);display:block;margin-top:5px;font-weight:500;}
   .arc-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px 6px;margin-bottom:18px;box-shadow:var(--shadow-sm);}
   .arc-card h2{font-family:var(--font-display);font-size:12.5px;letter-spacing:0.05em;text-transform:uppercase;color:var(--text-dim);margin:0 0 10px;font-weight:700;}
+
+  .pace-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;margin-bottom:18px;box-shadow:var(--shadow-sm);}
+  .pace-card h2{font-family:var(--font-display);font-size:12.5px;letter-spacing:0.05em;text-transform:uppercase;color:var(--text-dim);margin:0 0 4px;font-weight:700;}
+  .pace-card .pace-sub{font-size:11.5px;color:var(--text-dim);margin-bottom:14px;}
+  .pace-stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;}
+  .pace-stat{background:#FAFBFD;border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center;}
+  .pace-stat .ps-val{font-family:var(--font-display);font-size:16px;font-weight:800;color:var(--text);display:block;}
+  .pace-stat .ps-label{font-size:9.5px;color:var(--text-dim);display:block;margin-top:3px;}
+  .pace-projected{font-size:13px;padding:10px 12px;border-radius:12px;margin-bottom:14px;font-weight:600;}
+  .pace-projected.ahead{background:rgba(52,199,89,0.10);color:#1C7A34;}
+  .pace-projected.behind{background:rgba(255,59,48,0.08);color:#B4231C;}
+  .pace-projected.muted{background:#FAFBFD;color:var(--text-dim);font-weight:500;}
+  .pace-chart-empty{
+    height:120px;display:flex;align-items:center;justify-content:center;color:var(--text-dim);
+    font-size:13px;background:#FAFBFD;border-radius:12px;
+  }
+  .pace-chart{width:100%;height:auto;display:block;}
+  .pace-chart-label{font-family:var(--font-mono);font-size:10px;}
   .arc-chart{width:100%;height:auto;display:block;}
   .arc-label{font-family:var(--font-mono);font-size:10.5px;fill:var(--text-dim);}
   .arc-label-strong{font-family:var(--font-display);font-size:14px;fill:var(--text);font-weight:700;}
@@ -374,14 +416,12 @@
       <div id="today-detail" class="today-detail"></div>
       <div id="today-quote" class="quote-block"></div>
       <div id="today-note-slot"></div>
+      <div id="today-song"></div>
 
-      <div class="photo-row">
-        <button type="button" id="today-photo-chip" class="photo-chip" onclick="handlePhotoZoneClick(event)">
-          <span class="photo-chip-icon">📷</span>
-          <input type="file" id="today-photo-input" accept="image/*" style="display:none;" onchange="handlePhotoSelect(event)">
-        </button>
-        <input type="text" id="today-caption" class="caption-input-inline" placeholder="Add a note about today…" oninput="saveCaption()">
-      </div>
+      <div id="today-stats" class="stats-log"></div>
+
+      <div id="today-photo-area" class="photo-area"></div>
+      <input type="text" id="today-caption" class="caption-input-block" placeholder="Add a note about today…" oninput="saveCaption()">
 
       <div class="row-between">
         <span class="row-label">Mark as done</span>
@@ -428,6 +468,13 @@
       <div class="stat"><span class="n">3×</span><span class="l">Swims / week</span></div>
       <div class="stat"><span class="n">1</span><span class="l">Brick / week</span></div>
       <div class="stat final"><span class="n">1km + 5km</span><span class="l">Race day · Thu Aug 27</span></div>
+    </div>
+
+    <div class="pace-card">
+      <h2>Race Pace Tracker</h2>
+      <p class="pace-sub">Based on 2025 Seniors Male top 5 (5th place: 45:27) — logged from your watch after each session.</p>
+      <div id="pace-tracker-body"></div>
+      <div id="pace-chart-svg"></div>
     </div>
 
     <div class="arc-card">
@@ -593,58 +640,58 @@
 
 <script>
 const SESSIONS = [
-  {date:"2026-07-13", type:"run", title:"Run", detail:"20–25 min continuous, easy / conversational pace", quote:"Every big finish starts with a small first step."},
-  {date:"2026-07-14", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"You already know how to do this one — enjoy it."},
-  {date:"2026-07-15", type:"rest", title:"Rest", detail:"Full rest, or gentle stretching only", quote:"Rest is where the work gets absorbed. Let it."},
-  {date:"2026-07-16", type:"run", title:"Run", detail:"3× (8 min run / 2 min walk)", quote:"Walk breaks aren't failure, they're strategy. Trust the plan."},
-  {date:"2026-07-17", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Smooth strokes today. Let the water do some of the work."},
-  {date:"2026-07-18", type:"brick", title:"Brick", detail:"Swim 400–500m easy → run 10 min easy", quote:"First brick session — just get a feel for it."},
-  {date:"2026-07-19", type:"swim", title:"Swim", detail:"Your normal 1km session, or rest if legs feel heavy", quote:"Six days in. That's six days more than zero."},
+  {date:"2026-07-13", type:"run", title:"Run", detail:"20–25 min continuous, easy / conversational pace", quote:"Every big finish starts with a small first step.", song:"Racing in the Street", artist:"Bruce Springsteen"},
+  {date:"2026-07-14", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"You already know how to do this one — enjoy it.", song:"Feel Flows", artist:"The Beach Boys"},
+  {date:"2026-07-15", type:"rest", title:"Rest", detail:"Full rest, or gentle stretching only", quote:"Rest is where the work gets absorbed. Let it.", song:"Blue in Green", artist:"Miles Davis"},
+  {date:"2026-07-16", type:"run", title:"Run", detail:"3× (8 min run / 2 min walk)", quote:"Walk breaks aren't failure, they're strategy. Trust the plan.", song:"Tumbling Dice", artist:"The Rolling Stones"},
+  {date:"2026-07-17", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Smooth strokes today. Let the water do some of the work.", song:"Caroline, No", artist:"The Beach Boys"},
+  {date:"2026-07-18", type:"brick", title:"Brick", detail:"Swim 400–500m easy → run 10 min easy", quote:"First brick session — just get a feel for it.", song:"Sparks", artist:"The Who"},
+  {date:"2026-07-19", type:"swim", title:"Swim", detail:"Your normal 1km session, or rest if legs feel heavy", quote:"Six days in. That's six days more than zero.", song:"Sail On, Sailor", artist:"The Beach Boys"},
 
-  {date:"2026-07-20", type:"run", title:"Run", detail:"25–28 min continuous, easy", quote:"A little longer than last week. That's the plan working."},
-  {date:"2026-07-21", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Same water, stronger you."},
-  {date:"2026-07-22", type:"rest", title:"Rest", detail:"Full rest, or gentle stretching only", quote:"Nothing to prove today. Just recover well."},
-  {date:"2026-07-23", type:"run", title:"Run", detail:"4× (6 min run / 1 min walk)", quote:"Notice how the run intervals feel a bit easier already."},
-  {date:"2026-07-24", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Steady session. Let your mind wander a little."},
-  {date:"2026-07-25", type:"brick", title:"Brick", detail:"Swim 500–600m → run 15 min easy", quote:"Legs feel weird after the swim? Completely normal — keep going."},
-  {date:"2026-07-26", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Two weeks down. The base is being built."},
+  {date:"2026-07-20", type:"run", title:"Run", detail:"25–28 min continuous, easy", quote:"A little longer than last week. That's the plan working.", song:"Backstreets", artist:"Bruce Springsteen"},
+  {date:"2026-07-21", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Same water, stronger you.", song:"Disney Girls (1957)", artist:"The Beach Boys"},
+  {date:"2026-07-22", type:"rest", title:"Rest", detail:"Full rest, or gentle stretching only", quote:"Nothing to prove today. Just recover well.", song:"Naima", artist:"John Coltrane"},
+  {date:"2026-07-23", type:"run", title:"Run", detail:"4× (6 min run / 1 min walk)", quote:"Notice how the run intervals feel a bit easier already.", song:"Can't You Hear Me Knocking", artist:"The Rolling Stones"},
+  {date:"2026-07-24", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Steady session. Let your mind wander a little.", song:"This Whole World", artist:"The Beach Boys"},
+  {date:"2026-07-25", type:"brick", title:"Brick", detail:"Swim 500–600m → run 15 min easy", quote:"Legs feel weird after the swim? Completely normal — keep going.", song:"Whipping Post", artist:"The Allman Brothers Band"},
+  {date:"2026-07-26", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Two weeks down. The base is being built.", song:"Add Some Music to Your Day", artist:"The Beach Boys"},
 
-  {date:"2026-07-27", type:"run", title:"Run", detail:"30 min continuous, easy — first 5km-ish run", quote:"You run further today than all month. Ease into it."},
-  {date:"2026-07-28", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Loosen up. Let yesterday's run settle."},
-  {date:"2026-07-29", type:"rest", title:"Rest", detail:"Full rest, or gentle stretching only", quote:"Recovery is training too. Take it seriously."},
-  {date:"2026-07-30", type:"run", title:"Run", detail:"5× 4 min moderate / 2 min easy", quote:"Push a little today — you've earned the right to."},
-  {date:"2026-07-31", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Just flow. No pressure today."},
-  {date:"2026-08-01", type:"brick", title:"Brick", detail:"Swim 700–800m → run 20 min", note:"first real 5k — nice.", quote:"First real 5k-length effort off the swim. This is the good stuff."},
-  {date:"2026-08-02", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Three weeks in. You're not the same runner you were."},
+  {date:"2026-07-27", type:"run", title:"Run", detail:"30 min continuous, easy — first 5km-ish run", quote:"You run further today than all month. Ease into it.", song:"The Promised Land", artist:"Bruce Springsteen"},
+  {date:"2026-07-28", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Loosen up. Let yesterday's run settle.", song:"Forever", artist:"The Beach Boys"},
+  {date:"2026-07-29", type:"rest", title:"Rest", detail:"Full rest, or gentle stretching only", quote:"Recovery is training too. Take it seriously.", song:"Waltz for Debby", artist:"Bill Evans"},
+  {date:"2026-07-30", type:"run", title:"Run", detail:"5× 4 min moderate / 2 min easy", quote:"Push a little today — you've earned the right to.", song:"Torn and Frayed", artist:"The Rolling Stones"},
+  {date:"2026-07-31", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Just flow. No pressure today.", song:"Let the Wind Blow", artist:"The Beach Boys"},
+  {date:"2026-08-01", type:"brick", title:"Brick", detail:"Swim 700–800m → run 20 min", note:"first real 5k — nice.", quote:"First real 5k-length effort off the swim. This is the good stuff.", song:"The Weight", artist:"The Band"},
+  {date:"2026-08-02", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Three weeks in. You're not the same runner you were.", song:"Marcella", artist:"The Beach Boys"},
 
-  {date:"2026-08-03", type:"run", title:"Run", detail:"32–35 min continuous, vary terrain if possible", quote:"Longest run yet. Break it into small pieces in your head."},
-  {date:"2026-08-04", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Easy does it. Save the effort for tomorrow's rest."},
-  {date:"2026-08-05", type:"rest", title:"Rest", detail:"Full rest, or gentle stretching only", quote:"Full rest, no guilt. This is part of getting faster."},
-  {date:"2026-08-06", type:"run", title:"Run", detail:"6× 3 min hard / 90 sec easy", quote:"Short and sharp today. Let it hurt a little, then it's done."},
-  {date:"2026-08-07", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Calm session. Big rehearsal is coming up."},
-  {date:"2026-08-08", type:"brick", title:"Brick — full rehearsal", detail:"Swim 1km → run 25 min (full 5km)", note:"dress rehearsal — trust it.", quote:"The full rehearsal. This is the one that counts most."},
-  {date:"2026-08-09", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"You just did a full rehearsal. Let that sink in a bit."},
+  {date:"2026-08-03", type:"run", title:"Run", detail:"32–35 min continuous, vary terrain if possible", quote:"Longest run yet. Break it into small pieces in your head.", song:"Prove It All Night", artist:"Bruce Springsteen"},
+  {date:"2026-08-04", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Easy does it. Save the effort for tomorrow's rest.", song:"It's OK", artist:"The Beach Boys"},
+  {date:"2026-08-05", type:"rest", title:"Rest", detail:"Full rest, or gentle stretching only", quote:"Full rest, no guilt. This is part of getting faster.", song:"Moanin'", artist:"Art Blakey and The Jazz Messengers"},
+  {date:"2026-08-06", type:"run", title:"Run", detail:"6× 3 min hard / 90 sec easy", quote:"Short and sharp today. Let it hurt a little, then it's done.", song:"Sway", artist:"The Rolling Stones"},
+  {date:"2026-08-07", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Calm session. Big rehearsal is coming up.", song:"Getcha Back", artist:"The Beach Boys"},
+  {date:"2026-08-08", type:"brick", title:"Brick — full rehearsal", detail:"Swim 1km → run 25 min (full 5km)", note:"dress rehearsal — trust it.", quote:"The full rehearsal. This is the one that counts most.", song:"Statesboro Blues", artist:"The Allman Brothers Band"},
+  {date:"2026-08-09", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"You just did a full rehearsal. Let that sink in a bit.", song:"Til I Die", artist:"The Beach Boys"},
 
-  {date:"2026-08-10", type:"run", title:"Run", detail:"35–40 min continuous, comfortably hard", quote:"Peak week starts now. Bring your best effort, not your best mood."},
-  {date:"2026-08-11", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Keep it light. The big work is on land this week."},
-  {date:"2026-08-12", type:"rest", title:"Rest", detail:"Full rest, or gentle stretching only", quote:"Big week ahead. Rest like it matters — because it does."},
-  {date:"2026-08-13", type:"run", title:"Run", detail:"4× 6 min @ race effort / 2 min easy", quote:"Race-effort intervals. This is what race pace actually feels like."},
-  {date:"2026-08-14", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Easy swim. Save your legs for tomorrow."},
-  {date:"2026-08-15", type:"brick", title:"Brick — 2nd rehearsal", detail:"Swim 1km → run 30 min @ race effort", note:"biggest week. then rest.", quote:"After this, it's all downhill to the start line."},
-  {date:"2026-08-16", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"The hardest week is basically behind you. Feel that?"},
+  {date:"2026-08-10", type:"run", title:"Run", detail:"35–40 min continuous, comfortably hard", quote:"Peak week starts now. Bring your best effort, not your best mood.", song:"Independence Day", artist:"Bruce Springsteen"},
+  {date:"2026-08-11", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Keep it light. The big work is on land this week.", song:"Don't Talk (Put Your Head on My Shoulder)", artist:"The Beach Boys"},
+  {date:"2026-08-12", type:"rest", title:"Rest", detail:"Full rest, or gentle stretching only", quote:"Big week ahead. Rest like it matters — because it does.", song:"Cantaloupe Island", artist:"Herbie Hancock"},
+  {date:"2026-08-13", type:"run", title:"Run", detail:"4× 6 min @ race effort / 2 min easy", quote:"Race-effort intervals. This is what race pace actually feels like.", song:"Monkey Man", artist:"The Rolling Stones"},
+  {date:"2026-08-14", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Easy swim. Save your legs for tomorrow.", song:"All I Wanna Do", artist:"The Beach Boys"},
+  {date:"2026-08-15", type:"brick", title:"Brick — 2nd rehearsal", detail:"Swim 1km → run 30 min @ race effort", note:"biggest week. then rest.", quote:"After this, it's all downhill to the start line.", song:"Whiskey in the Jar", artist:"Thin Lizzy"},
+  {date:"2026-08-16", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"The hardest week is basically behind you. Feel that?", song:"Pipeline", artist:"The Chantays"},
 
-  {date:"2026-08-17", type:"run", title:"Run", detail:"25 min easy + a few relaxed strides", quote:"Taper begins. Less is the point now, not more."},
-  {date:"2026-08-18", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Loose and easy. You're not chasing fitness anymore, just keeping it."},
-  {date:"2026-08-19", type:"rest", title:"Rest", detail:"Full rest, or gentle stretching only", quote:"Resist the urge to do more. Trust the weeks behind you."},
-  {date:"2026-08-20", type:"run", title:"Run", detail:"4× 2 min @ race pace / 2 min easy", quote:"Just enough to remind your legs what race pace feels like."},
-  {date:"2026-08-21", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Nice and easy. Almost there."},
-  {date:"2026-08-22", type:"brick", title:"Brick", detail:"Swim 700m → run 15–20 min easy-moderate", quote:"Last brick before the real one. Keep it relaxed."},
-  {date:"2026-08-23", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"One more swim, then it's race week. You're ready."},
+  {date:"2026-08-17", type:"run", title:"Run", detail:"25 min easy + a few relaxed strides", quote:"Taper begins. Less is the point now, not more.", song:"Night Moves", artist:"Bob Seger"},
+  {date:"2026-08-18", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Loose and easy. You're not chasing fitness anymore, just keeping it.", song:"Summer Breeze", artist:"Seals and Crofts"},
+  {date:"2026-08-19", type:"rest", title:"Rest", detail:"Full rest, or gentle stretching only", quote:"Resist the urge to do more. Trust the weeks behind you.", song:"Alone Together", artist:"Chet Baker"},
+  {date:"2026-08-20", type:"run", title:"Run", detail:"4× 2 min @ race pace / 2 min easy", quote:"Just enough to remind your legs what race pace feels like.", song:"Even the Losers", artist:"Tom Petty"},
+  {date:"2026-08-21", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"Nice and easy. Almost there.", song:"Cool Change", artist:"Little River Band"},
+  {date:"2026-08-22", type:"brick", title:"Brick", detail:"Swim 700m → run 15–20 min easy-moderate", quote:"Last brick before the real one. Keep it relaxed.", song:"Turn the Page", artist:"Bob Seger"},
+  {date:"2026-08-23", type:"swim", title:"Swim", detail:"Your normal 1km session", quote:"One more swim, then it's race week. You're ready.", song:"Daydream", artist:"The Lovin' Spoonful"},
 
-  {date:"2026-08-24", type:"run", title:"Run — easy", detail:"15–20 min, very relaxed + light mobility", quote:"Legs light, mind calm. Just moving today, nothing more."},
-  {date:"2026-08-25", type:"swim", title:"Swim — easy", detail:"400–500m, stay loose", quote:"Last swim before race day. Enjoy it — you've earned an easy one."},
-  {date:"2026-08-26", type:"rest", title:"Rest", detail:"Full rest — hydrate, lay out gear, early night", quote:"Tomorrow's the day. Today, you do absolutely nothing, and that's correct."},
-  {date:"2026-08-27", type:"race", title:"RACE DAY", detail:"1km swim → 5km run", note:"you've done the work. go enjoy it.", quote:"Six weeks of quiet mornings led here. Go enjoy every minute of it."}
+  {date:"2026-08-24", type:"run", title:"Run — easy", detail:"15–20 min, very relaxed + light mobility", quote:"Legs light, mind calm. Just moving today, nothing more.", song:"No Surrender", artist:"Bruce Springsteen"},
+  {date:"2026-08-25", type:"swim", title:"Swim — easy", detail:"400–500m, stay loose", quote:"Last swim before race day. Enjoy it — you've earned an easy one.", song:"Sunny Afternoon", artist:"The Kinks"},
+  {date:"2026-08-26", type:"rest", title:"Rest", detail:"Full rest — hydrate, lay out gear, early night", quote:"Tomorrow's the day. Today, you do absolutely nothing, and that's correct.", song:"Round Midnight", artist:"Thelonious Monk"},
+  {date:"2026-08-27", type:"race", title:"RACE DAY", detail:"1km swim → 5km run", note:"you've done the work. go enjoy it.", quote:"Six weeks of quiet mornings led here. Go enjoy every minute of it.", song:"Jungleland", artist:"Bruce Springsteen"}
 ];
 
 const LOG_KEY = "aquatlon_log_v2";
@@ -659,6 +706,27 @@ function saveLog(date){
 function entry(date){ if(!logMap[date]) logMap[date] = {}; return logMap[date]; }
 
 const USER_NAME = "Jovan";
+
+/* Race pace targets — sourced from 2025 Seniors Male results (tagtiming.mk) */
+const TARGET_TOTAL_SEC = 45*60 + 27;   // 5th place, Kristijan Nikodinovski, 45:27
+const AVG_T1_SEC = 53;                  // avg T1 of top 5 (18,23,54,107,62)
+
+function parseMMSS(str){
+  if(!str) return null;
+  const parts = String(str).trim().split(':').map(x=>parseFloat(x));
+  if(parts.some(x=>isNaN(x))) return null;
+  if(parts.length===1) return parts[0];
+  if(parts.length===2) return parts[0]*60+parts[1];
+  if(parts.length===3) return parts[0]*3600+parts[1]*60+parts[2];
+  return null;
+}
+function fmtSecToMMSS(sec){
+  if(sec==null || isNaN(sec)) return '--:--';
+  const neg = sec<0;
+  sec = Math.round(Math.abs(sec));
+  const m = Math.floor(sec/60), s = sec%60;
+  return (neg?'-':'') + m + ':' + (s<10?'0':'') + s;
+}
 function greetingLine(type){
   switch(type){
     case 'run': return USER_NAME + ", today is a running day.";
@@ -697,6 +765,7 @@ async function loadFromServer(){
     renderToday();
     updateProgress();
     if(document.getElementById('tab-calendar').classList.contains('active')) renderCalendar();
+    if(document.getElementById('tab-plan').classList.contains('active')) renderProgressTracker();
     setSyncStatus('ok');
   }catch(e){
     setSyncStatus('error');
@@ -735,6 +804,7 @@ function switchTab(tab){
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab===tab));
   window.scrollTo(0,0);
   if(tab==='calendar') renderCalendar();
+  if(tab==='plan') renderProgressTracker();
 }
 
 /* ===== TODAY VIEW ===== */
@@ -788,12 +858,26 @@ function renderToday(){
 
   const noteSlot = document.getElementById('today-note-slot');
   noteSlot.innerHTML = s.note ? '<span class="sticky">'+s.note+'</span>' : '';
+  renderSong(s);
 
   const log = logMap[s.date] || {};
   document.getElementById('today-caption').value = log.caption || '';
   document.getElementById('today-done-toggle').classList.toggle('on', !!log.done);
   renderPhotoZone();
+  renderStatsInputs();
   renderWeekStrip();
+}
+
+function renderSong(s){
+  const el = document.getElementById('today-song');
+  if(!s.song){ el.innerHTML = ''; return; }
+  const query = encodeURIComponent(s.song + ' ' + s.artist);
+  el.innerHTML =
+    '<div class="song-card">' +
+      '<span class="song-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>' +
+      '<div class="song-info"><span class="song-title">'+s.song+'</span><span class="song-artist">'+s.artist+'</span></div>' +
+      '<a class="song-link" href="https://open.spotify.com/search/'+query+'" target="_blank" rel="noopener">Listen</a>' +
+    '</div>';
 }
 
 function renderWeekStrip(){
@@ -820,21 +904,15 @@ function renderWeekStrip(){
 
 /* ===== PHOTO / CAPTION / DONE (Today card) ===== */
 function renderPhotoZone(){
-  const chip = document.getElementById('today-photo-chip');
+  const container = document.getElementById('today-photo-area');
   const log = logMap[selectedDate] || {};
   if(log.photo){
-    chip.className = 'photo-chip filled';
-    chip.innerHTML = '<img src="'+log.photo+'" alt="Day photo">' +
-      '<span class="photo-remove" onclick="event.stopPropagation();removePhoto()">×</span>' +
-      '<input type="file" id="today-photo-input" accept="image/*" style="display:none;" onchange="handlePhotoSelect(event)">';
+    container.innerHTML = '<div class="photo-post"><img src="'+log.photo+'" alt="Day photo"></div>';
   } else {
-    chip.className = 'photo-chip';
-    chip.innerHTML = '<span class="photo-chip-icon">📷</span>' +
+    container.innerHTML =
+      '<button type="button" class="photo-add-btn" onclick="document.getElementById(\'today-photo-input\').click()">📷 Add a photo from today</button>' +
       '<input type="file" id="today-photo-input" accept="image/*" style="display:none;" onchange="handlePhotoSelect(event)">';
   }
-}
-function handlePhotoZoneClick(e){
-  document.getElementById('today-photo-input').click();
 }
 function handlePhotoSelect(e){
   const file = e.target.files[0];
@@ -843,22 +921,18 @@ function handlePhotoSelect(e){
   reader.onload = function(ev){
     const img = new Image();
     img.onload = function(){
-      const maxW = 900;
+      const maxW = 1000;
       const scale = Math.min(1, maxW/img.width);
       const w = Math.round(img.width*scale), h = Math.round(img.height*scale);
       const canvas = document.createElement('canvas');
       canvas.width = w; canvas.height = h;
       canvas.getContext('2d').drawImage(img,0,0,w,h);
-      entry(selectedDate).photo = canvas.toDataURL('image/jpeg', 0.72);
+      entry(selectedDate).photo = canvas.toDataURL('image/jpeg', 0.78);
       saveLog(selectedDate); renderPhotoZone(); renderWeekStrip();
     };
     img.src = ev.target.result;
   };
   reader.readAsDataURL(file);
-}
-function removePhoto(){
-  if(logMap[selectedDate]){ delete logMap[selectedDate].photo; }
-  saveLog(selectedDate); renderPhotoZone(); renderWeekStrip();
 }
 let captionSyncTimer = null;
 function saveCaption(){
@@ -875,6 +949,133 @@ function toggleDone(){
   document.getElementById('today-done-toggle').classList.toggle('on', !!e.done);
   renderWeekStrip();
 }
+
+/* ===== WATCH STATS (swim/run splits logged per day) ===== */
+function statRow(prefix, label, timeVal, distVal, distPlaceholder){
+  let distInput = distPlaceholder ?
+    '<input type="text" inputmode="decimal" class="stats-input" placeholder="'+distPlaceholder+'" value="'+(distVal||'')+'" oninput="saveStat(\''+prefix+'Dist\', this.value)">' : '';
+  return '<div class="stats-group"><span class="stats-group-label">'+label+'</span>' +
+    '<div class="stats-inputs">' +
+      '<input type="text" inputmode="numeric" class="stats-input" placeholder="Time (mm:ss)" value="'+(timeVal||'')+'" oninput="saveStat(\''+prefix+'Time\', this.value)">' +
+      distInput +
+    '</div></div>';
+}
+function renderStatsInputs(){
+  const container = document.getElementById('today-stats');
+  const s = SESSIONS[idxOf(selectedDate)];
+  const st = (logMap[selectedDate] && logMap[selectedDate].stats) || {};
+  let html = '';
+  if(s.type==='swim' || s.type==='brick' || s.type==='race'){
+    html += statRow('swim', 'Swim (from your watch)', st.swimTime, st.swimDist, 'Distance (m)');
+  }
+  if(s.type==='race'){
+    html += statRow('t1', 'Transition', st.t1Time, null, null);
+  }
+  if(s.type==='run' || s.type==='brick' || s.type==='race'){
+    html += statRow('run', 'Run (from your watch)', st.runTime, st.runDist, 'Distance (km)');
+  }
+  container.innerHTML = html;
+}
+let statsSyncTimer = null;
+function saveStat(key, value){
+  const e = entry(selectedDate);
+  if(!e.stats) e.stats = {};
+  e.stats[key] = value;
+  try{ localStorage.setItem(LOG_KEY, JSON.stringify(logMap)); }catch(err){}
+  const d = selectedDate;
+  clearTimeout(statsSyncTimer);
+  statsSyncTimer = setTimeout(() => { syncToServer(d); }, 800);
+}
+
+/* ===== RACE PACE TRACKER (Plan tab) ===== */
+function collectLoggedRuns(){
+  const out = [];
+  SESSIONS.forEach(s => {
+    if(s.type==='race') return;
+    const log = logMap[s.date];
+    if(!log || !log.stats) return;
+    const t = parseMMSS(log.stats.runTime);
+    const d = parseFloat(log.stats.runDist);
+    if(t && d && d>0){ out.push({date:s.date, paceSecPerKm: t/d}); }
+  });
+  return out;
+}
+function latestSwimPace(){
+  let best = null;
+  SESSIONS.forEach(s => {
+    if(s.type==='race') return;
+    const log = logMap[s.date];
+    if(!log || !log.stats) return;
+    const t = parseMMSS(log.stats.swimTime);
+    const d = parseFloat(log.stats.swimDist);
+    if(t && d && d>0){ best = {date:s.date, timeFor1000: t/(d/1000)}; }
+  });
+  return best;
+}
+function statBlock(label, value){
+  return '<div class="pace-stat"><span class="ps-val">'+value+'</span><span class="ps-label">'+label+'</span></div>';
+}
+function renderProgressTracker(){
+  const body = document.getElementById('pace-tracker-body');
+  if(!body) return;
+  const runs = collectLoggedRuns();
+  const swim = latestSwimPace();
+  const lastRun = runs.length ? runs[runs.length-1] : null;
+
+  const requiredRunSec = swim ? (TARGET_TOTAL_SEC - swim.timeFor1000 - AVG_T1_SEC) : null;
+  const requiredPacePerKm = requiredRunSec!=null ? requiredRunSec/5 : null;
+  const projectedTotal = (swim && lastRun) ? swim.timeFor1000 + AVG_T1_SEC + lastRun.paceSecPerKm*5 : null;
+
+  let html = '<div class="pace-stats-row">';
+  html += statBlock('Latest swim (per 1000m)', swim ? fmtSecToMMSS(swim.timeFor1000) : '—');
+  html += statBlock('Latest run pace', lastRun ? fmtSecToMMSS(lastRun.paceSecPerKm)+'/km' : '—');
+  html += statBlock('Run pace you need', requiredPacePerKm!=null ? fmtSecToMMSS(requiredPacePerKm)+'/km' : '—');
+  html += '</div>';
+
+  if(projectedTotal!=null){
+    const gap = projectedTotal - TARGET_TOTAL_SEC;
+    const gapLabel = gap<=0
+      ? (fmtSecToMMSS(gap) + ' under target \uD83C\uDF89')
+      : ('+' + fmtSecToMMSS(gap) + ' off target');
+    html += '<div class="pace-projected ' + (gap<=0?'ahead':'behind') + '">Projected total: <b>' + fmtSecToMMSS(projectedTotal) + '</b> · ' + gapLabel + '</div>';
+  } else {
+    html += '<div class="pace-projected muted">Log a swim + run split to see your projected race total.</div>';
+  }
+  body.innerHTML = html;
+  renderPaceChart(runs, requiredPacePerKm);
+}
+
+function renderPaceChart(runs, targetPace){
+  const el = document.getElementById('pace-chart-svg');
+  if(!el) return;
+  if(runs.length===0){
+    el.innerHTML = '<div class="pace-chart-empty">Log a run split to start tracking your pace trend</div>';
+    return;
+  }
+  const W=1000, H=180, padL=54, padR=20, padT=16, padB=16;
+  const paces = runs.map(r=>r.paceSecPerKm);
+  let minP = Math.min.apply(null, targetPace!=null ? paces.concat([targetPace]) : paces);
+  let maxP = Math.max.apply(null, targetPace!=null ? paces.concat([targetPace]) : paces);
+  if(minP===maxP){ minP -= 30; maxP += 30; }
+  const pad = (maxP-minP)*0.18;
+  minP -= pad; maxP += pad;
+
+  function xPos(i){ return runs.length<=1 ? (W/2) : padL + (i/(runs.length-1))*(W-padL-padR); }
+  function yPos(p){ return padT + ((p-minP)/(maxP-minP))*(H-padT-padB); }
+
+  const points = runs.map((r,i) => xPos(i)+','+yPos(r.paceSecPerKm)).join(' ');
+  const dots = runs.map((r,i) => '<circle cx="'+xPos(i)+'" cy="'+yPos(r.paceSecPerKm)+'" r="4" fill="#fff" stroke="var(--blue)" stroke-width="2.5"/>').join('');
+  let targetLine = '';
+  if(targetPace!=null){
+    const ty = yPos(targetPace);
+    targetLine = '<line x1="'+padL+'" y1="'+ty+'" x2="'+(W-padR)+'" y2="'+ty+'" stroke="var(--race)" stroke-width="1.5" stroke-dasharray="5 4"/>' +
+      '<text x="'+(W-padR)+'" y="'+(ty-7)+'" text-anchor="end" class="pace-chart-label" fill="var(--race)">target pace</text>';
+  }
+  const line = runs.length>1 ? '<polyline points="'+points+'" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>' : '';
+
+  el.innerHTML = '<svg viewBox="0 0 '+W+' '+H+'" class="pace-chart">' + targetLine + line + dots + '</svg>';
+}
+
 
 /* ===== CALENDAR TAB ===== */
 function fmtRangeLabel(startStr,endStr){
