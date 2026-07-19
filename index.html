@@ -2089,6 +2089,9 @@ async function loadFromServer(){
     const serverData = await resp.json();
     Object.keys(serverData).forEach(d => { logMap[d] = serverData[d]; });
     try{ localStorage.setItem(LOG_KEY, JSON.stringify(logMap)); }catch(e){}
+    // Now that completion data has loaded, make sure the current day opens at
+    // the right stage (a completed day should show its memory, not arrive).
+    if(!userHasNavigated){ currentStage = defaultStageFor(selectedDate); }
     renderToday();
     updateProgress();
     if(document.getElementById('tab-calendar').classList.contains('active')) renderCalendar();
@@ -2140,9 +2143,11 @@ let selectedDate = todayStr();
 if(idxOf(selectedDate) === -1){
   selectedDate = (selectedDate < SESSIONS[0].date) ? SESSIONS[0].date : SESSIONS[SESSIONS.length-1].date;
 }
-let currentStage = 0;
+let currentStage = 0; // set properly at startup once functions are defined
+let userHasNavigated = false; // true once the user taps a stage/day, so async loads don't yank them away
 
 function shiftDay(delta){
+  userHasNavigated = true;
   const newStr = addDaysStr(selectedDate, delta);
   if(idxOf(newStr) === -1) return;
   selectedDate = newStr;
@@ -2168,6 +2173,7 @@ function haptic(pattern){
 }
 
 function goStage(n){
+  userHasNavigated = true;
   if(n > currentStage) haptic(8);   // gentle tick moving forward
   currentStage = n;
   showStage();
@@ -2423,7 +2429,7 @@ function renderWeekStrip(){
       '<span class="wd-name">'+d.toLocaleDateString('en-US',{weekday:'short'})+'</span>' +
       '<span class="wd-num">'+d.getDate()+'</span>' +
       '<span class="week-strip-dot '+s.type+'"></span>';
-    cell.onclick = () => { selectedDate = s.date; currentStage = defaultStageFor(s.date); renderToday(); };
+    cell.onclick = () => { userHasNavigated = true; selectedDate = s.date; currentStage = defaultStageFor(s.date); renderToday(); };
     strip.appendChild(cell);
   });
 }
@@ -2667,7 +2673,7 @@ function renderCalendar(){
       inner += '<span class="cd-dot-mini '+s.type+'"></span>';
       inner += '<span class="cd-check">'+(log.done ? '✓' : '')+'</span>';
       cell.innerHTML = inner;
-      cell.onclick = () => { selectedDate = s.date; currentStage = defaultStageFor(s.date); switchTab('today'); renderToday(); };
+      cell.onclick = () => { userHasNavigated = true; selectedDate = s.date; currentStage = defaultStageFor(s.date); switchTab('today'); renderToday(); };
       row.appendChild(cell);
     });
     grid.appendChild(row);
@@ -2703,6 +2709,9 @@ function addSingleToCalendar(){
   downloadICS('aquatlon-' + s.date + '.ics', buildICS([s]));
 }
 
+// Open the current day at the right stage: a completed day jumps to its
+// photo memory, an untouched day starts at the arrive screen.
+currentStage = defaultStageFor(selectedDate);
 renderToday();
 updateProgress();
 loadFromServer();
