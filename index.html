@@ -350,6 +350,28 @@
   }
   .stats-input:focus{border-color:var(--blue);background:#fff;}
   .stats-input::placeholder{color:#B7C4CC;}
+  /* number fields with inline unit labels */
+  .time-inputs{align-items:center;}
+  .num-field{position:relative;flex:1;min-width:0;display:flex;align-items:center;}
+  .num-field.wide{max-width:160px;}
+  .num-field .stats-input{width:100%;text-align:center;padding-right:38px;font-size:16px;-moz-appearance:textfield;}
+  .num-field .stats-input::-webkit-outer-spin-button,
+  .num-field .stats-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+  .num-unit{position:absolute;right:12px;font-family:var(--font-mono);font-size:11px;color:var(--text-dim);pointer-events:none;}
+  .time-colon{font-family:var(--font-display);font-weight:700;font-size:18px;color:var(--text-dim);flex-shrink:0;}
+
+  /* ---------- PACE METER (memory stage) ---------- */
+  .pace-meter{margin-top:18px;padding:16px;border-radius:16px;border:1px solid var(--line);background:#FAFBFD;}
+  .pace-meter-top{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px;}
+  .pace-meter-label{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-dim);}
+  .pace-meter-verdict{font-size:13px;font-weight:700;}
+  .pace-actual{font-family:var(--font-display);font-size:26px;font-weight:800;letter-spacing:-0.01em;line-height:1;}
+  .pace-actual .pu{font-size:13px;font-weight:600;color:var(--text-dim);margin-left:2px;}
+  .pace-target-note{font-size:12px;color:var(--text-dim);margin-top:4px;}
+  .pace-bar-track{position:relative;height:8px;border-radius:4px;margin:16px 0 6px;
+    background:linear-gradient(90deg,#34C759 0%,#34C759 50%,#FFCC00 72%,#FF9F0A 86%,#FF3B30 100%);opacity:0.9;}
+  .pace-bar-marker{position:absolute;top:50%;width:3px;height:16px;border-radius:2px;background:#1D1D1F;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #fff;transition:left 0.4s cubic-bezier(0.22,0.61,0.36,1);}
+  .pace-bar-scale{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:9px;color:var(--text-dim);}
 
   /* ---------- FOOTER — done button + ghost links ---------- */
   .today-footer{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);}
@@ -637,6 +659,7 @@
         </div>
         <p id="memory-caption" class="memory-caption"></p>
         <div id="memory-stats" class="memory-stats"></div>
+        <div id="memory-meter"></div>
         <div id="memory-song" class="today-song"></div>
 
         <div class="today-footer-links" style="margin-top:18px;">
@@ -882,7 +905,9 @@ const SESSIONS = [
   ],
   "quote": "Your run is the whole game now. Every easy km banks fitness.",
   "song": "Racing in the Street",
-  "artist": "Bruce Springsteen"
+  "artist": "Bruce Springsteen",
+  "runTargetPace": 375,
+  "runTargetTol": 25
  },
  {
   "date": "2026-07-14",
@@ -942,7 +967,9 @@ const SESSIONS = [
   ],
   "quote": "This is where the speed comes from. Faster than race pace, short reps.",
   "song": "Tumbling Dice",
-  "artist": "The Rolling Stones"
+  "artist": "The Rolling Stones",
+  "runTargetPace": 280,
+  "runTargetTol": 15
  },
  {
   "date": "2026-07-17",
@@ -993,7 +1020,9 @@ const SESSIONS = [
   ],
   "quote": "Last brick you ran 6:13 off the swim. Today, aim quicker.",
   "song": "Sparks",
-  "artist": "The Who"
+  "artist": "The Who",
+  "runTargetPace": 330,
+  "runTargetTol": 20
  },
  {
   "date": "2026-07-19",
@@ -1016,7 +1045,9 @@ const SESSIONS = [
   ],
   "quote": "Long and easy builds the engine. No need to rush it.",
   "song": "Backstreets",
-  "artist": "Bruce Springsteen"
+  "artist": "Bruce Springsteen",
+  "runTargetPace": 380,
+  "runTargetTol": 25
  },
  {
   "date": "2026-07-20",
@@ -1039,7 +1070,9 @@ const SESSIONS = [
   ],
   "quote": "Consistency over intensity today. Just roll.",
   "song": "The Promised Land",
-  "artist": "Bruce Springsteen"
+  "artist": "Bruce Springsteen",
+  "runTargetPace": 375,
+  "runTargetTol": 25
  },
  {
   "date": "2026-07-21",
@@ -1099,7 +1132,9 @@ const SESSIONS = [
   ],
   "quote": "This is exactly race pace. Memorize how it feels.",
   "song": "Can't You Hear Me Knocking",
-  "artist": "The Rolling Stones"
+  "artist": "The Rolling Stones",
+  "runTargetPace": 290,
+  "runTargetTol": 15
  },
  {
   "date": "2026-07-24",
@@ -1150,7 +1185,9 @@ const SESSIONS = [
   ],
   "quote": "Every brick, the run gets a little faster. Chase it.",
   "song": "Whipping Post",
-  "artist": "The Allman Brothers Band"
+  "artist": "The Allman Brothers Band",
+  "runTargetPace": 320,
+  "runTargetTol": 20
  },
  {
   "date": "2026-07-26",
@@ -1173,7 +1210,9 @@ const SESSIONS = [
   ],
   "quote": "The long run is your foundation. Patience pays here.",
   "song": "Even the Losers",
-  "artist": "Tom Petty"
+  "artist": "Tom Petty",
+  "runTargetPace": 380,
+  "runTargetTol": 25
  },
  {
   "date": "2026-07-27",
@@ -1196,7 +1235,9 @@ const SESSIONS = [
   ],
   "quote": "Notice easy pace is starting to feel easier. That's fitness.",
   "song": "Prove It All Night",
-  "artist": "Bruce Springsteen"
+  "artist": "Bruce Springsteen",
+  "runTargetPace": 370,
+  "runTargetTol": 25
  },
  {
   "date": "2026-07-28",
@@ -1256,7 +1297,9 @@ const SESSIONS = [
   ],
   "quote": "800s at goal pace. This is the session that moves the needle.",
   "song": "Torn and Frayed",
-  "artist": "The Rolling Stones"
+  "artist": "The Rolling Stones",
+  "runTargetPace": 280,
+  "runTargetTol": 15
  },
  {
   "date": "2026-07-31",
@@ -1308,7 +1351,9 @@ const SESSIONS = [
   "note": "run's getting quicker — feel it.",
   "quote": "From 6:13 to 5:10 off the swim. That's the gap closing.",
   "song": "The Weight",
-  "artist": "The Band"
+  "artist": "The Band",
+  "runTargetPace": 310,
+  "runTargetTol": 20
  },
  {
   "date": "2026-08-02",
@@ -1331,7 +1376,9 @@ const SESSIONS = [
   ],
   "quote": "Fast finish on tired legs — that's race day in miniature.",
   "song": "Marcella",
-  "artist": "The Beach Boys"
+  "artist": "The Beach Boys",
+  "runTargetPace": 375,
+  "runTargetTol": 25
  },
  {
   "date": "2026-08-03",
@@ -1354,7 +1401,9 @@ const SESSIONS = [
   ],
   "quote": "Easy days easy, so hard days can be hard. Chill today.",
   "song": "Independence Day",
-  "artist": "Bruce Springsteen"
+  "artist": "Bruce Springsteen",
+  "runTargetPace": 370,
+  "runTargetTol": 25
  },
  {
   "date": "2026-08-04",
@@ -1414,7 +1463,9 @@ const SESSIONS = [
   ],
   "quote": "Faster than race pace hurts — but it makes 4:50 feel comfortable.",
   "song": "Sway",
-  "artist": "The Rolling Stones"
+  "artist": "The Rolling Stones",
+  "runTargetPace": 270,
+  "runTargetTol": 15
  },
  {
   "date": "2026-08-07",
@@ -1466,7 +1517,9 @@ const SESSIONS = [
   "note": "dress rehearsal — trust it.",
   "quote": "Full distance at goal pace. Nail this and race day is a formality.",
   "song": "Statesboro Blues",
-  "artist": "The Allman Brothers Band"
+  "artist": "The Allman Brothers Band",
+  "runTargetPace": 295,
+  "runTargetTol": 15
  },
  {
   "date": "2026-08-09",
@@ -1489,7 +1542,9 @@ const SESSIONS = [
   ],
   "quote": "Easy after a big brick. Let the adaptation happen.",
   "song": "Til I Die",
-  "artist": "The Beach Boys"
+  "artist": "The Beach Boys",
+  "runTargetPace": 390,
+  "runTargetTol": 25
  },
  {
   "date": "2026-08-10",
@@ -1512,7 +1567,9 @@ const SESSIONS = [
   ],
   "quote": "Peak week. Respect the easy days as much as the hard ones.",
   "song": "No Surrender",
-  "artist": "Bruce Springsteen"
+  "artist": "Bruce Springsteen",
+  "runTargetPace": 370,
+  "runTargetTol": 20
  },
  {
   "date": "2026-08-11",
@@ -1572,7 +1629,9 @@ const SESSIONS = [
   ],
   "quote": "4km total at goal pace. If you hold this, top 5 is real.",
   "song": "Monkey Man",
-  "artist": "The Rolling Stones"
+  "artist": "The Rolling Stones",
+  "runTargetPace": 290,
+  "runTargetTol": 12
  },
  {
   "date": "2026-08-14",
@@ -1624,7 +1683,9 @@ const SESSIONS = [
   "note": "biggest week. then rest.",
   "quote": "Last full rehearsal. Everything after this is fine-tuning.",
   "song": "Whiskey in the Jar",
-  "artist": "Thin Lizzy"
+  "artist": "Thin Lizzy",
+  "runTargetPace": 290,
+  "runTargetTol": 12
  },
  {
   "date": "2026-08-16",
@@ -1647,7 +1708,9 @@ const SESSIONS = [
   ],
   "quote": "Last long one. The hard work is basically behind you.",
   "song": "Pipeline",
-  "artist": "The Chantays"
+  "artist": "The Chantays",
+  "runTargetPace": 380,
+  "runTargetTol": 25
  },
  {
   "date": "2026-08-17",
@@ -1670,7 +1733,9 @@ const SESSIONS = [
   ],
   "quote": "Taper begins. Less volume now, but keep the legs snappy.",
   "song": "Night Moves",
-  "artist": "Bob Seger"
+  "artist": "Bob Seger",
+  "runTargetPace": 375,
+  "runTargetTol": 25
  },
  {
   "date": "2026-08-18",
@@ -1730,7 +1795,9 @@ const SESSIONS = [
   ],
   "quote": "Just enough to remind the legs what race pace feels like.",
   "song": "Even the Losers",
-  "artist": "Tom Petty"
+  "artist": "Tom Petty",
+  "runTargetPace": 290,
+  "runTargetTol": 15
  },
  {
   "date": "2026-08-21",
@@ -1781,7 +1848,9 @@ const SESSIONS = [
   ],
   "quote": "Last brick before the real one. Smooth, not hard.",
   "song": "Turn the Page",
-  "artist": "Bob Seger"
+  "artist": "Bob Seger",
+  "runTargetPace": 300,
+  "runTargetTol": 20
  },
  {
   "date": "2026-08-23",
@@ -1804,7 +1873,9 @@ const SESSIONS = [
   ],
   "quote": "Easy miles. Race week is next — you're ready for it.",
   "song": "Daydream",
-  "artist": "The Lovin' Spoonful"
+  "artist": "The Lovin' Spoonful",
+  "runTargetPace": 380,
+  "runTargetTol": 25
  },
  {
   "date": "2026-08-24",
@@ -1827,7 +1898,9 @@ const SESSIONS = [
   ],
   "quote": "Race week. The work's done — now you just deliver it.",
   "song": "No Surrender",
-  "artist": "Bruce Springsteen"
+  "artist": "Bruce Springsteen",
+  "runTargetPace": 380,
+  "runTargetTol": 25
  },
  {
   "date": "2026-08-25",
@@ -1883,7 +1956,9 @@ const SESSIONS = [
   ],
   "quote": "Four quick efforts, then done. Everything saved for Saturday.",
   "song": "The Ties That Bind",
-  "artist": "Bruce Springsteen"
+  "artist": "Bruce Springsteen",
+  "runTargetPace": 290,
+  "runTargetTol": 20
  },
  {
   "date": "2026-08-28",
@@ -1930,9 +2005,11 @@ const SESSIONS = [
   "note": "you've done the work. go enjoy it.",
   "quote": "Your swim puts you in it. Your run decides it. Go get it.",
   "song": "Jungleland",
-  "artist": "Bruce Springsteen"
+  "artist": "Bruce Springsteen",
+  "runTargetPace": 290,
+  "runTargetTol": 20
  }
-];;
+];;;
 
 const LOG_KEY = "aquatlon_log_v2";
 let logMap = {};
@@ -2239,6 +2316,49 @@ function renderMemory(){
   ).join('');
 
   renderSongLine('memory-song', s);
+  renderPaceMeter(s, st);
+}
+
+// Value meter: compares logged run pace to the session's target pace.
+function renderPaceMeter(s, st){
+  const el = document.getElementById('memory-meter');
+  if(!el){ return; }
+  // need a run time + distance + a target for this session
+  const t = parseMMSS(st.runTime);
+  const dist = parseFloat(st.runDist);
+  if(!s.runTargetPace || !t || !dist || dist<=0){ el.innerHTML = ''; return; }
+
+  const actual = t / dist;            // sec per km
+  const target = s.runTargetPace;     // sec per km
+  const tol = s.runTargetTol || 20;
+  const diff = actual - target;       // + = slower than target
+
+  // verdict + colour
+  let verdict, colour;
+  if(diff <= 0 + tol*0.15){ verdict = 'On target'; colour = '#1C7A34'; }        // at or faster
+  else if(diff <= tol){ verdict = 'Close'; colour = '#B8860B'; }                 // within tolerance
+  else if(diff <= tol*2){ verdict = 'A little over'; colour = '#C7791F'; }       // moderately slow
+  else { verdict = 'Over target'; colour = '#B4231C'; }                          // well over
+  if(diff <= -tol){ verdict = 'Ahead of target'; colour = '#1C7A34'; }           // notably faster
+
+  // marker position on the bar: left(0%)=fast/green ... right(100%)=slow/red
+  // map [target - tol] .. [target + tol*2.5] onto 6%..94%
+  const lo = target - tol;
+  const hi = target + tol*2.5;
+  let pos = (actual - lo) / (hi - lo);
+  pos = Math.max(0.04, Math.min(0.96, pos));
+
+  el.innerHTML =
+    '<div class="pace-meter">' +
+      '<div class="pace-meter-top">' +
+        '<span class="pace-meter-label">Your run pace</span>' +
+        '<span class="pace-meter-verdict" style="color:'+colour+'">'+verdict+'</span>' +
+      '</div>' +
+      '<span class="pace-actual" style="color:'+colour+'">'+fmtSecToMMSS(actual)+'<span class="pu">/km</span></span>' +
+      '<div class="pace-target-note">Goal for this session: '+fmtSecToMMSS(target)+'/km</div>' +
+      '<div class="pace-bar-track"><span class="pace-bar-marker" style="left:'+(pos*100)+'%"></span></div>' +
+      '<div class="pace-bar-scale"><span>faster</span><span>'+fmtSecToMMSS(target)+'</span><span>slower</span></div>' +
+    '</div>';
 }
 
 // Finish the day: mark done, jump to the memory
@@ -2325,15 +2445,27 @@ function saveCaption(){
   captionSyncTimer = setTimeout(() => { syncToServer(dateAtEdit); }, 800);
 }
 
-/* ===== WATCH STATS (swim/run splits logged per day) ===== */
-function statRow(prefix, label, timeVal, distVal, distPlaceholder){
-  let distInput = distPlaceholder ?
-    '<input type="text" inputmode="decimal" class="stats-input" placeholder="'+distPlaceholder+'" value="'+(distVal||'')+'" oninput="saveStat(\''+prefix+'Dist\', this.value)">' : '';
+/* ===== WATCH STATS — number-only fields (no symbols needed on iOS) ===== */
+// Time is entered as two number fields (min + sec) and stored combined as "m:ss".
+function splitTime(val){
+  if(!val) return ['',''];
+  const parts = String(val).split(':');
+  if(parts.length===2) return [parts[0], parts[1]];
+  return ['',''];
+}
+function timeRow(prefix, label, timeVal){
+  const [mm, ss] = splitTime(timeVal);
   return '<div class="stats-group"><span class="stats-group-label">'+label+'</span>' +
-    '<div class="stats-inputs">' +
-      '<input type="text" inputmode="numeric" class="stats-input" placeholder="Time (mm:ss)" value="'+(timeVal||'')+'" oninput="saveStat(\''+prefix+'Time\', this.value)">' +
-      distInput +
+    '<div class="stats-inputs time-inputs">' +
+      '<div class="num-field"><input type="number" inputmode="numeric" pattern="[0-9]*" class="stats-input" placeholder="0" value="'+mm+'" oninput="saveTimePart(\''+prefix+'\',\'min\',this.value)"><span class="num-unit">min</span></div>' +
+      '<span class="time-colon">:</span>' +
+      '<div class="num-field"><input type="number" inputmode="numeric" pattern="[0-9]*" class="stats-input" placeholder="00" value="'+ss+'" oninput="saveTimePart(\''+prefix+'\',\'sec\',this.value)"><span class="num-unit">sec</span></div>' +
     '</div></div>';
+}
+function distRow(prefix, label, distVal, unit){
+  return '<div class="stats-group"><span class="stats-group-label">'+label+'</span>' +
+    '<div class="num-field wide"><input type="number" inputmode="decimal" step="any" class="stats-input" placeholder="0" value="'+(distVal||'')+'" oninput="saveStat(\''+prefix+'Dist\', this.value)"><span class="num-unit">'+unit+'</span></div>' +
+  '</div>';
 }
 function renderStatsInputs(){
   const container = document.getElementById('log-stats');
@@ -2341,13 +2473,13 @@ function renderStatsInputs(){
   const st = (logMap[selectedDate] && logMap[selectedDate].stats) || {};
   let html = '';
   if(s.type==='swim' || s.type==='brick' || s.type==='race'){
-    html += statRow('swim', 'Swim (from your watch)', st.swimTime, st.swimDist, 'Distance (m)');
+    html += timeRow('swim', 'Swim time', st.swimTime) + distRow('swim', 'Swim distance', st.swimDist, 'm');
   }
   if(s.type==='race'){
-    html += statRow('t1', 'Transition', st.t1Time, null, null);
+    html += timeRow('t1', 'Transition (T1)', st.t1Time);
   }
   if(s.type==='run' || s.type==='brick' || s.type==='race'){
-    html += statRow('run', 'Run (from your watch)', st.runTime, st.runDist, 'Distance (km)');
+    html += timeRow('run', 'Run time', st.runTime) + distRow('run', 'Run distance', st.runDist, 'km');
   }
   if(s.type==='rest'){
     html = '<p class="plan-detail" style="margin:0;">Nothing to log today — rest is the work. Add a photo or note if you like.</p>';
@@ -2359,6 +2491,25 @@ function saveStat(key, value){
   const e = entry(selectedDate);
   if(!e.stats) e.stats = {};
   e.stats[key] = value;
+  try{ localStorage.setItem(LOG_KEY, JSON.stringify(logMap)); }catch(err){}
+  const d = selectedDate;
+  clearTimeout(statsSyncTimer);
+  statsSyncTimer = setTimeout(() => { syncToServer(d); }, 800);
+}
+// Store a time piece; recombine min+sec into "m:ss"
+function saveTimePart(prefix, which, value){
+  const e = entry(selectedDate);
+  if(!e.stats) e.stats = {};
+  const key = prefix + 'Time';
+  let [mm, ss] = splitTime(e.stats[key]);
+  if(which==='min') mm = value;
+  else ss = value;
+  // normalize: seconds to two digits when both present
+  const mmN = (mm===''? '' : String(parseInt(mm,10)||0));
+  let ssN = ss;
+  if(ss!==''){ ssN = String(parseInt(ss,10)||0); if(ssN.length<2) ssN = ssN.padStart(2,'0'); }
+  if(mmN==='' && ssN===''){ delete e.stats[key]; }
+  else { e.stats[key] = (mmN||'0') + ':' + (ssN||'00'); }
   try{ localStorage.setItem(LOG_KEY, JSON.stringify(logMap)); }catch(err){}
   const d = selectedDate;
   clearTimeout(statsSyncTimer);
