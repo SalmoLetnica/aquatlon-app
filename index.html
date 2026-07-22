@@ -108,9 +108,63 @@
     background:none;border:none;color:var(--text-dim);cursor:pointer;padding:8px 4px 4px;
     font-family:var(--font-body);
   }
-  .tab-btn svg{width:23px;height:23px;}
-  .tab-btn span{font-size:10.5px;font-weight:600;}
+  .tab-btn svg{width:22px;height:22px;}
+  .tab-btn span{font-size:10px;font-weight:600;letter-spacing:-0.01em;}
   .tab-btn.active{color:var(--blue);}
+
+  /* ---------- FUEL TAB ---------- */
+  .fuel-head{margin:6px 0 18px;}
+  .fuel-kicker{font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-dim);font-weight:600;display:block;margin-bottom:4px;}
+  .fuel-title{font-family:var(--font-display);font-weight:800;font-size:26px;letter-spacing:-0.02em;margin:0;line-height:1.14;}
+
+  .fuel-timing{
+    display:flex;align-items:flex-start;gap:11px;padding:14px 16px;border-radius:16px;margin-bottom:20px;
+    font-size:14px;line-height:1.45;
+  }
+  .fuel-timing.hard{background:rgba(255,149,0,0.09);border:1px solid rgba(255,149,0,0.25);color:#8A4B00;}
+  .fuel-timing.normal{background:#F5F8FB;border:1px solid var(--line);color:var(--text-dim);}
+  .fuel-timing b{color:inherit;}
+  .fuel-timing-icon{font-size:16px;line-height:1.3;flex-shrink:0;}
+
+  .meal-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:20px;margin-bottom:14px;box-shadow:var(--shadow-sm);
+  }
+  .meal-card.post{border-left:3px solid var(--run);}
+  .meal-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:3px;}
+  .meal-time{font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--blue);letter-spacing:0.04em;}
+  .meal-protein{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);}
+  .meal-name{font-family:var(--font-display);font-size:18px;font-weight:800;letter-spacing:-0.01em;margin:0 0 12px;line-height:1.2;}
+  .meal-items{list-style:none;padding:0;margin:0;}
+  .meal-items li{
+    font-size:14px;color:var(--text);padding:7px 0 7px 18px;position:relative;line-height:1.4;
+    border-bottom:1px solid var(--line);
+  }
+  .meal-items li:last-child{border-bottom:none;}
+  .meal-items li::before{content:"";position:absolute;left:2px;top:15px;width:5px;height:5px;border-radius:50%;background:var(--line-strong);}
+  .meal-note{font-family:var(--font-hand);font-size:17px;color:var(--blue);margin:12px 0 0;line-height:1.3;}
+
+  .fuel-evening{
+    background:linear-gradient(160deg,#F7FAFD,#FFFFFF);border:1px solid var(--line);
+    border-radius:20px;padding:20px;margin-bottom:16px;
+  }
+  .fuel-evening h3{font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.07em;text-transform:uppercase;color:var(--text-dim);margin:0 0 10px;font-weight:700;}
+  .fuel-evening p{font-size:14px;color:var(--text);line-height:1.5;margin:0 0 10px;}
+  .fuel-evening ul{margin:0;padding-left:18px;}
+  .fuel-evening li{font-size:14px;color:var(--text-dim);line-height:1.6;}
+
+  .fuel-foot{padding:4px 2px 10px;}
+  .fuel-foot-line{font-size:12.5px;color:var(--text-dim);line-height:1.5;margin:0 0 8px;}
+
+  /* fuel prompt on the Today log stage */
+  .fuel-prompt{
+    display:flex;align-items:center;gap:10px;
+    background:rgba(255,149,0,0.09);border:1px solid rgba(255,149,0,0.25);
+    border-radius:14px;padding:12px 14px;margin-bottom:18px;
+  }
+  .fuel-prompt-icon{font-size:17px;flex-shrink:0;}
+  .fuel-prompt-text{font-size:13px;line-height:1.4;color:#8A4B00;}
+  .fuel-prompt-text b{font-weight:700;}
 
   /* ---------- SHARED ---------- */
   .tab-panel{display:none;}
@@ -831,6 +885,42 @@
 </div>
 
 <!-- ================= TIPS TAB ================= -->
+<!-- ================= FUEL TAB ================= -->
+<div id="tab-fuel" class="tab-panel">
+  <div class="wrap">
+    <div class="today-nav">
+      <button class="today-nav-btn" onclick="shiftFuelDay(-1)" aria-label="Previous day">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3l-5 5 5 5"/></svg>
+      </button>
+      <div class="today-date-label">
+        <span class="wk-of" id="fuel-wk-of">WEEK 1</span>
+        <span class="date-big" id="fuel-date-big">Mon, Jul 13</span>
+      </div>
+      <button class="today-nav-btn" onclick="shiftFuelDay(1)" aria-label="Next day">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5"/></svg>
+      </button>
+    </div>
+
+    <div id="fuel-back-today" class="back-today-link" onclick="goToFuelToday()" style="display:none;">↺ Back to today</div>
+
+    <div class="fuel-head">
+      <span class="fuel-kicker" id="fuel-kicker"></span>
+      <h1 class="fuel-title" id="fuel-title"></h1>
+    </div>
+    <div id="fuel-timing" class="fuel-timing"></div>
+    <div id="fuel-meals"></div>
+
+    <div id="fuel-week-strip" class="week-strip"></div>
+
+    <div id="fuel-evening" class="fuel-evening"></div>
+    <div class="fuel-foot">
+      <p class="fuel-foot-line"><b>Daily protein target</b> · ~170g across two meals</p>
+      <p class="fuel-foot-line">Coop meat Aktion Fri–Sun · Magerquark at Migros (skip the "High Protein" label — same thing, 3× price)</p>
+      <p class="fuel-foot-line">Fruit is not the enemy — watermelon, peaches, berries any time. Refined sweets are what trigger.</p>
+    </div>
+  </div>
+</div>
+
 <div id="tab-tips" class="tab-panel">
   <div class="wrap">
     <p class="section-label" style="margin-top:4px;">Support Notes</p>
@@ -884,6 +974,10 @@
     <button class="tab-btn" data-tab="plan" onclick="switchTab('plan')">
       <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16V9M10 16V4M16 16v-6"/></svg>
       <span>Plan</span>
+    </button>
+    <button class="tab-btn" data-tab="fuel" onclick="switchTab('fuel')">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a2 2 0 002 2v6M6 3v4M8 3v4"/><path d="M14 3c-1.5 1.5-2 3.5-2 5.5 0 1.5.7 2.5 2 2.5v6"/></svg>
+      <span>Fuel</span>
     </button>
     <button class="tab-btn" data-tab="tips" onclick="switchTab('tips')">
       <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><line x1="10" y1="9" x2="10" y2="14"/><circle cx="10" cy="6.3" r="0.9" fill="currentColor" stroke="none"/></svg>
@@ -2136,6 +2230,7 @@ function switchTab(tab){
   window.scrollTo(0,0);
   if(tab==='calendar') renderCalendar();
   if(tab==='plan') renderProgressTracker();
+  if(tab==='fuel') renderFuel();
 }
 
 /* ===== TODAY VIEW ===== */
@@ -2550,6 +2645,187 @@ function saveTimePart(prefix, which, value){
   clearTimeout(statsSyncTimer);
   statsSyncTimer = setTimeout(() => { syncToServer(d); }, 800);
 }
+
+/* ===== FUEL TAB ===== */
+/* Two meals a day. On hard sessions meal 1 moves to ~9:00 (post-training,
+   carb-forward, no cooking required). On everything else it stays at 11:30.
+   Nothing after 20:00. Fruit is unrestricted; refined sweets are out. */
+
+const FUEL_DEFAULT_POST = {
+  time:"~9:00 · within 45 min of finishing",
+  name:"Quark bowl + eggs",
+  protein:"~65g",
+  items:["400g Magerquark","Banana + berries","Walnuts","Honey (fuel, not a sweet)","2 boiled eggs","Watermelon on the side"],
+  note:"Make it the night before — you won't want to cook at 8:45."
+};
+
+const FUEL_WEEK = {
+  1: { // Monday
+    m1:{time:"11:30", name:"Leftover roast chicken + shopska", protein:"~85g",
+        items:["250g chicken from Sunday's roast","Shopska salad — tomato, cucumber, sirene, onion","Ajvar","Ruchbrot"]},
+    m2:{time:"18:00", name:"Hackfleisch + white beans", protein:"~85g",
+        items:["250g minced beef with peppers & tomato","White beans","Yoghurt","Green salad"]}
+  },
+  2: { // Tuesday
+    m1:{time:"11:30", name:"Menemen + quark", protein:"~85g",
+        items:["4 eggs scrambled with peppers & tomato","100g feta / sirene","Bread","200g Magerquark","Fresh peaches"]},
+    m2:{time:"18:00", name:"Forelle + potatoes", protein:"~80g",
+        items:["300g trout (or Egli / Felchen)","Potatoes","Big salad, olive oil","Yoghurt"]}
+  },
+  3: { // Wednesday — usually rest, lighter on starch
+    m1:{time:"12:00", name:"Tuna & white bean salad", protein:"~75g",
+        items:["2 tins tuna","White beans","Red onion, parsley, olive oil","200g Magerquark","Watermelon"]},
+    m2:{time:"18:00", name:"Pouletschenkel + vegetables", protein:"~80g",
+        items:["3 chicken thighs, roasted","Roasted peppers & aubergine","Salad"]}
+  },
+  4: { // Thursday — quality run
+    m1:{time:"11:30", name:"Grill plate", protein:"~85g",
+        items:["250g Schweinshals or chicken","Shopska salad","Ajvar","Bread"]},
+    m1hard:{time:"~9:00 · within 45 min", name:"Quark bowl + eggs", protein:"~65g",
+        items:["400g Magerquark","Banana","Walnuts","Honey","2 boiled eggs","Watermelon"],
+        note:"Prepped last night. Eat it before you shower."},
+    m2:{time:"18:00", name:"Lachs + potatoes", protein:"~85g",
+        items:["250g salmon","Potatoes","Big salad","Yoghurt"]}
+  },
+  5: { // Friday
+    m1:{time:"11:30", name:"Cold plate", protein:"~85g",
+        items:["100g Bündnerfleisch","100g Gruyère or kashkaval","4 boiled eggs","Tomatoes, olives, olive oil","Bread"]},
+    m2:{time:"18:00", name:"Ćevapi + ajvar", protein:"~85g",
+        items:["250g ćevapi or pljeskavica","Ajvar","Onion, salad","Yoghurt or ayran"]}
+  },
+  6: { // Saturday — brick
+    m1:{time:"11:30", name:"Big menemen", protein:"~85g",
+        items:["4 eggs with peppers & tomato","Feta","Potatoes","Bread"]},
+    m1hard:{time:"~9:00 · within 45 min", name:"Menemen + potatoes", protein:"~85g",
+        items:["4 eggs with peppers & tomato","100g feta","Potatoes (from last night)","Bread","Watermelon — rehydrates and refuels"],
+        note:"Boil the potatoes Friday evening so this is 6 minutes, not 25."},
+    m2:{time:"18:00", name:"Lamb or Schweinshals", protein:"~85g",
+        items:["250g lamb or pork neck","Roasted peppers & aubergine","Salad","Yoghurt"]}
+  },
+  0: { // Sunday — long run
+    m1:{time:"11:30", name:"Eggs + cold cuts", protein:"~80g",
+        items:["4 eggs","Bündnerfleisch","Tomatoes","Bread","200g quark"]},
+    m1hard:{time:"~9:00 · within 45 min", name:"Overnight oats + eggs", protein:"~65g",
+        items:["Haferflocken soaked in milk","250g Magerquark stirred through","Berries + peach","Walnuts","2 boiled eggs"],
+        note:"Made Saturday night. Grab and eat."},
+    m2:{time:"18:00", name:"Roast chicken", protein:"~85g",
+        items:["Whole roast chicken","Roasted vegetables","Big salad","Yoghurt"],
+        note:"Cook the whole bird — Monday's lunch is the leftovers."}
+  }
+};
+
+// A "hard" fuel day = the sessions that actually empty the tank.
+function isHardFuelDay(s){
+  if(!s) return false;
+  if(s.type === 'brick' || s.type === 'race') return true;
+  if(s.type === 'run'){
+    const t = (s.title || '').toLowerCase();
+    return /interval|tempo|race pace|vo2|long/.test(t);
+  }
+  return false;
+}
+
+function fuelForDate(dateStr){
+  const s = SESSIONS[idxOf(dateStr)];
+  const dow = new Date(dateStr + 'T00:00:00').getDay();
+  const day = FUEL_WEEK[dow] || FUEL_WEEK[1];
+  const hard = isHardFuelDay(s);
+  const m1 = hard ? (day.m1hard || FUEL_DEFAULT_POST) : day.m1;
+  return { session:s, hard:hard, m1:m1, m2:day.m2 };
+}
+
+function mealCard(meal, isPost){
+  let html = '<div class="meal-card' + (isPost ? ' post' : '') + '">';
+  html += '<div class="meal-top"><span class="meal-time">' + meal.time + '</span><span class="meal-protein">' + meal.protein + ' protein</span></div>';
+  html += '<h3 class="meal-name">' + meal.name + '</h3>';
+  html += '<ul class="meal-items">' + meal.items.map(function(i){ return '<li>' + i + '</li>'; }).join('') + '</ul>';
+  if(meal.note){ html += '<p class="meal-note">' + meal.note + '</p>'; }
+  html += '</div>';
+  return html;
+}
+
+/* The Fuel tab keeps its own date so browsing meals never disturbs
+   where you are in the Today flow. */
+let fuelDate = todayStr();
+if(idxOf(fuelDate) === -1){
+  fuelDate = (fuelDate < SESSIONS[0].date) ? SESSIONS[0].date : SESSIONS[SESSIONS.length-1].date;
+}
+function shiftFuelDay(delta){
+  const n = addDaysStr(fuelDate, delta);
+  if(idxOf(n) === -1) return;
+  fuelDate = n;
+  haptic(6);
+  renderFuel();
+}
+function goToFuelToday(){
+  const t = todayStr();
+  fuelDate = idxOf(t) !== -1 ? t : fuelDate;
+  renderFuel();
+}
+
+function renderFuelWeekStrip(){
+  const strip = document.getElementById('fuel-week-strip');
+  if(!strip) return;
+  const idx = idxOf(fuelDate);
+  const weekStart = Math.floor(idx/7)*7;
+  const week = SESSIONS.slice(weekStart, weekStart+7);
+  strip.innerHTML = '';
+  week.forEach(function(s){
+    const d = new Date(s.date + 'T00:00:00');
+    const hard = isHardFuelDay(s);
+    const cell = document.createElement('div');
+    cell.className = 'week-strip-day' + (s.date === fuelDate ? ' selected' : '');
+    cell.innerHTML =
+      '<span class="wd-name">' + d.toLocaleDateString('en-US',{weekday:'short'}) + '</span>' +
+      '<span class="wd-num">' + d.getDate() + '</span>' +
+      '<span class="week-strip-dot ' + (hard ? 'run' : 'rest') + '"></span>';
+    cell.onclick = function(){ fuelDate = s.date; haptic(6); renderFuel(); };
+    strip.appendChild(cell);
+  });
+}
+
+function renderFuel(){
+  const f = fuelForDate(fuelDate);
+  const idx = idxOf(fuelDate);
+  const d = new Date(fuelDate + 'T00:00:00');
+
+  document.getElementById('fuel-wk-of').textContent = idx >= 42 ? 'RACE WEEK' : ('WEEK ' + (Math.floor(idx/7) + 1));
+  document.getElementById('fuel-date-big').textContent = d.toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric'});
+
+  const actual = todayStr();
+  document.getElementById('fuel-back-today').style.display =
+    (fuelDate === actual || idxOf(actual) === -1) ? 'none' : 'block';
+
+  document.getElementById('fuel-kicker').textContent =
+    f.session ? f.session.title : '';
+  document.getElementById('fuel-title').textContent = f.hard ? 'Training day fuel' : 'Two meals';
+
+  const timing = document.getElementById('fuel-timing');
+  if(f.hard){
+    timing.className = 'fuel-timing hard';
+    timing.innerHTML = '<span class="fuel-timing-icon">⚡</span><span><b>Hard session.</b> Move meal 1 to right after training — around 9:00. Waiting until 11:30 is what puts you in front of the bakery at 10:30.</span>';
+  } else {
+    timing.className = 'fuel-timing normal';
+    timing.innerHTML = '<span class="fuel-timing-icon">🕐</span><span>Normal day — meals at 11:30 and 18:00. Nothing after 20:00.</span>';
+  }
+
+  document.getElementById('fuel-meals').innerHTML =
+    mealCard(f.m1, f.hard) + mealCard(f.m2, false);
+
+  renderFuelWeekStrip();
+
+  document.getElementById('fuel-evening').innerHTML =
+    '<h3>After dinner</h3>' +
+    '<p>Sweets are out — one square turns into the whole bar for you, so the line stays hard. Fruit is fine, it has no fat and self-limits.</p>' +
+    '<ul>' +
+      '<li>Watermelon, peaches, or berries</li>' +
+      '<li>Magerquark with cinnamon + walnuts</li>' +
+      '<li>Ayran or kefir (Balkan shelf, Migros/Coop)</li>' +
+      '<li>Sparkling water with lemon</li>' +
+    '</ul>' +
+    '<p style="margin-top:12px;margin-bottom:0;"><b>Coffee:</b> mornings, freely. Last one by early afternoon — caffeine has a 5–6 hour half-life, and poor sleep makes tomorrow\'s cravings measurably harder.</p>';
+}
+
 
 /* ===== RACE PACE TRACKER (Plan tab) ===== */
 function collectLoggedRuns(){
