@@ -915,7 +915,8 @@
     <div id="fuel-evening" class="fuel-evening"></div>
     <div class="fuel-foot">
       <p class="fuel-foot-line"><b>Daily protein target</b> · ~170g across two meals</p>
-      <p class="fuel-foot-line">Coop meat Aktion Fri–Sun · Magerquark at Migros (skip the "High Protein" label — same thing, 3× price)</p>
+      <p class="fuel-foot-line">Coop meat Aktion Fri–Sun · Hüttenkäse and Greek yoghurt at Migros/Coop — buy plain, not the "High Protein" branded versions (same food, ~3× price)</p>
+      <p class="fuel-foot-line"><b>Liver twice a week, no more.</b> It's extraordinarily high in vitamin A, which is fat-soluble and accumulates — one serving already exceeds a day's upper limit.</p>
       <p class="fuel-foot-line">Fruit is not the enemy — watermelon, peaches, berries any time. Refined sweets are what trigger.</p>
     </div>
   </div>
@@ -2653,9 +2654,9 @@ function saveTimePart(prefix, which, value){
 
 const FUEL_DEFAULT_POST = {
   time:"~9:00 · within 45 min of finishing",
-  name:"Quark bowl + eggs",
+  name:"Cottage cheese bowl + eggs",
   protein:"~65g",
-  items:["400g Magerquark","Banana + berries","Walnuts","Honey (fuel, not a sweet)","2 boiled eggs","Watermelon on the side"],
+  items:["400g cottage cheese (Hüttenkäse) or Greek yoghurt","Banana + berries","Walnuts","Honey (fuel, not a sweet)","2 boiled eggs","Watermelon on the side"],
   note:"Make it the night before — you won't want to cook at 8:45."
 };
 
@@ -2664,52 +2665,54 @@ const FUEL_WEEK = {
     m1:{time:"11:30", name:"Leftover roast chicken + shopska", protein:"~85g",
         items:["250g chicken from Sunday's roast","Shopska salad — tomato, cucumber, sirene, onion","Ajvar","Ruchbrot"]},
     m2:{time:"18:00", name:"Hackfleisch + white beans", protein:"~85g",
-        items:["250g minced beef with peppers & tomato","White beans","Yoghurt","Green salad"]}
+        items:["250g minced beef with peppers & tomato","White beans","Greek yoghurt","Green salad"]}
   },
-  2: { // Tuesday
-    m1:{time:"11:30", name:"Menemen + quark", protein:"~85g",
-        items:["4 eggs scrambled with peppers & tomato","100g feta / sirene","Bread","200g Magerquark","Fresh peaches"]},
-    m2:{time:"18:00", name:"Forelle + potatoes", protein:"~80g",
-        items:["300g trout (or Egli / Felchen)","Potatoes","Big salad, olive oil","Yoghurt"]}
+  2: { // Tuesday — liver night (pork)
+    m1:{time:"11:30", name:"Menemen + cottage cheese", protein:"~85g",
+        items:["4 eggs scrambled with peppers & tomato","100g feta / sirene","Bread","200g cottage cheese","Fresh peaches"]},
+    m2:{time:"18:00", name:"Pork liver with onions", protein:"~85g",
+        items:["250g Schweineleber, pan-fried with onions","Potatoes","Green salad","Greek yoghurt or ayran"],
+        note:"Highest iron of any liver — the one that matters most for a runner."}
   },
   3: { // Wednesday — usually rest, lighter on starch
     m1:{time:"12:00", name:"Tuna & white bean salad", protein:"~75g",
-        items:["2 tins tuna","White beans","Red onion, parsley, olive oil","200g Magerquark","Watermelon"]},
-    m2:{time:"18:00", name:"Pouletschenkel + vegetables", protein:"~80g",
-        items:["3 chicken thighs, roasted","Roasted peppers & aubergine","Salad"]}
+        items:["2 tins tuna","White beans","Red onion, parsley, olive oil","200g cottage cheese","Watermelon"]},
+    m2:{time:"18:00", name:"Forelle + potatoes", protein:"~80g",
+        items:["300g trout (or Egli / Felchen)","Potatoes","Big salad, olive oil","Greek yoghurt"]}
   },
   4: { // Thursday — quality run
     m1:{time:"11:30", name:"Grill plate", protein:"~85g",
         items:["250g Schweinshals or chicken","Shopska salad","Ajvar","Bread"]},
-    m1hard:{time:"~9:00 · within 45 min", name:"Quark bowl + eggs", protein:"~65g",
-        items:["400g Magerquark","Banana","Walnuts","Honey","2 boiled eggs","Watermelon"],
+    m1hard:{time:"~9:00 · within 45 min", name:"Cottage cheese bowl + eggs", protein:"~65g",
+        items:["400g cottage cheese or Greek yoghurt","Banana","Walnuts","Honey","2 boiled eggs","Watermelon"],
         note:"Prepped last night. Eat it before you shower."},
     m2:{time:"18:00", name:"Lachs + potatoes", protein:"~85g",
-        items:["250g salmon","Potatoes","Big salad","Yoghurt"]}
+        items:["250g salmon","Potatoes","Big salad","Greek yoghurt"]}
   },
-  5: { // Friday
+  5: { // Friday — liver night (veal/beef)
     m1:{time:"11:30", name:"Cold plate", protein:"~85g",
         items:["100g Bündnerfleisch","100g Gruyère or kashkaval","4 boiled eggs","Tomatoes, olives, olive oil","Bread"]},
-    m2:{time:"18:00", name:"Ćevapi + ajvar", protein:"~85g",
-        items:["250g ćevapi or pljeskavica","Ajvar","Onion, salad","Yoghurt or ayran"]}
+    m2:{time:"18:00", name:"Kalbsleber, Swiss style", protein:"~85g",
+        items:["250g veal or beef liver with onions","Rösti or potatoes","Apple slices (the traditional pairing)","Green salad"],
+        note:"Beef/veal liver: far more vitamin A, B12 and copper than pork. Alternate the two."}
   },
   6: { // Saturday — brick
     m1:{time:"11:30", name:"Big menemen", protein:"~85g",
         items:["4 eggs with peppers & tomato","Feta","Potatoes","Bread"]},
     m1hard:{time:"~9:00 · within 45 min", name:"Menemen + potatoes", protein:"~85g",
-        items:["4 eggs with peppers & tomato","100g feta","Potatoes (from last night)","Bread","Watermelon — rehydrates and refuels"],
+        items:["4 eggs with peppers & tomato","100g feta","Potatoes (boiled last night)","Bread","Watermelon — rehydrates and refuels"],
         note:"Boil the potatoes Friday evening so this is 6 minutes, not 25."},
-    m2:{time:"18:00", name:"Lamb or Schweinshals", protein:"~85g",
-        items:["250g lamb or pork neck","Roasted peppers & aubergine","Salad","Yoghurt"]}
+    m2:{time:"18:00", name:"Ćevapi or lamb", protein:"~85g",
+        items:["250g ćevapi, pljeskavica, lamb or pork neck","Ajvar","Roasted peppers & aubergine","Salad","Greek yoghurt"]}
   },
   0: { // Sunday — long run
     m1:{time:"11:30", name:"Eggs + cold cuts", protein:"~80g",
-        items:["4 eggs","Bündnerfleisch","Tomatoes","Bread","200g quark"]},
+        items:["4 eggs","Bündnerfleisch","Tomatoes","Bread","200g cottage cheese"]},
     m1hard:{time:"~9:00 · within 45 min", name:"Overnight oats + eggs", protein:"~65g",
-        items:["Haferflocken soaked in milk","250g Magerquark stirred through","Berries + peach","Walnuts","2 boiled eggs"],
+        items:["Haferflocken soaked in milk","250g Greek yoghurt or cottage cheese stirred through","Berries + peach","Walnuts","2 boiled eggs"],
         note:"Made Saturday night. Grab and eat."},
     m2:{time:"18:00", name:"Roast chicken", protein:"~85g",
-        items:["Whole roast chicken","Roasted vegetables","Big salad","Yoghurt"],
+        items:["Whole roast chicken","Roasted vegetables","Big salad","Greek yoghurt"],
         note:"Cook the whole bird — Monday's lunch is the leftovers."}
   }
 };
@@ -2819,7 +2822,7 @@ function renderFuel(){
     '<p>Sweets are out — one square turns into the whole bar for you, so the line stays hard. Fruit is fine, it has no fat and self-limits.</p>' +
     '<ul>' +
       '<li>Watermelon, peaches, or berries</li>' +
-      '<li>Magerquark with cinnamon + walnuts</li>' +
+      '<li>Cottage cheese or Greek yoghurt with cinnamon + walnuts</li>' +
       '<li>Ayran or kefir (Balkan shelf, Migros/Coop)</li>' +
       '<li>Sparkling water with lemon</li>' +
     '</ul>' +
